@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pulso">
-<meta name="theme-color" content="#f4f3ef">
+<meta name="theme-color" content="#f2f5f3">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
@@ -76,28 +76,123 @@ details summary{cursor:pointer;color:var(--acc);font-weight:700;margin-top:6px}
 .empty{text-align:center;padding:30px 10px}
 .list div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.list div:last-child{border:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Pulso 2.0 — responsive dashboard */
+:root{--bg:light-dark(#f2f5f3,#101916);--card:light-dark(#ffffff,#192521);--ink:light-dark(#142921,#eff6f1);--mute:light-dark(#596d63,#a4b8ae);--line:light-dark(#dce6e0,#2e4037);--soft:light-dark(#eaf1ed,#25372e);--acc:light-dark(#11694e,#9ce5bf);--g:light-dark(#168354,#79dba3);--y:light-dark(#9c650b,#efbb67);--o:light-dark(#b44d2c,#ffa180);--r:light-dark(#ba3e45,#ff9898);--b:light-dark(#365fc0,#9bb7ff);--p:light-dark(#7756a9,#c3a5ef);--t:light-dark(#087986,#77d5d6)}
+body{font-family:Manrope,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+header{max-width:840px;margin:auto;padding:calc(env(safe-area-inset-top) + 17px) 22px 13px;gap:10px}
+header .brand{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:800;display:flex;align-items:center;gap:7px;margin-bottom:9px}
+header .brand i{width:10px;height:10px;border:3px solid var(--acc);border-radius:50%;display:inline-block}
+header h1{font-size:34px;letter-spacing:-.045em}
+header .date{color:var(--mute);font-weight:600;margin-top:5px;font-size:13px}
+.ib{border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 8px #102b1d08}
+main{max-width:800px;padding:5px 18px calc(112px + env(safe-area-inset-bottom))}
+.card{border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 3px 12px #14292105}
+.card.tap:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.ch{font-size:14px;letter-spacing:-.01em;justify-content:space-between;margin-bottom:12px}
+.ch::after{font-size:24px;line-height:14px;margin-left:auto}
+.g2{gap:10px}
+.big{letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.hero{--card:#17392e;--ink:#f3fff7;--mute:#b9d2c4;--soft:#335746;--line:#36594a;--g:#a2ebba;--y:#f6c779;--r:#ffa9a9;background:#17392e;color:var(--ink);padding:21px;border:none}
+.hero .ch{color:#e4f4ea;font-size:16px}
+.hero .row{gap:20px}
+.hero .ring{--w:11px}
+.hero .ring b{font-size:39px}
+.hero .kv{font-size:12px;gap:9px}
+.hero .kv div{flex-direction:column;gap:1px}
+.hero .kv b{font-size:15px}
+.hero .mute{color:#b9d2c4}
+.summary-grid .card{padding:14px;min-height:135px}
+.summary-grid .ring{--s:91px!important;--w:8px}
+.summary-grid .ring b{font-size:27px}
+.summary-grid .ch{font-size:13px;margin-bottom:7px}
+.summary-grid .ch::after{font-size:21px}
+.energy-card .bat{height:13px;border-radius:8px}
+.energy-card .bat i{border-radius:8px}
+.energy-card .big{font-size:38px}
+.coach{background:light-dark(#e9f4ec,#203829)}
+.coach .ch{color:var(--acc)}
+.section-heading{font-size:19px;letter-spacing:-.035em;margin:22px 2px 10px}
+.hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.hub-grid .card{margin:0;min-height:122px}
+.hub-value{display:block;font-weight:800;font-size:27px;letter-spacing:-.04em;margin-top:8px;overflow-wrap:anywhere}
+.menu-list{padding:4px 15px}
+.menu-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);min-height:67px;text-align:left;font:700 15px Manrope,system-ui;padding:12px 0;cursor:pointer}
+.menu-row:last-child{border-bottom:0}
+.menu-row span{font-size:13px;color:var(--mute);display:block;font-weight:500;margin-top:2px}
+.menu-row strong{font-size:22px;color:var(--mute)}
+.tabs{left:0;right:0;bottom:0;border-radius:21px 21px 0 0;padding:8px 9px calc(8px + env(safe-area-inset-bottom));max-width:800px;border:1px solid var(--line);border-bottom:0;box-shadow:0 -4px 24px #112b2020}
+.tabs button{color:var(--mute);border-radius:13px;gap:3px;font-size:10px;min-height:54px;padding:7px 2px}
+.tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{background:var(--soft);color:var(--acc)}
+.btn{background:var(--acc);color:light-dark(white,#123024);border-radius:12px}
+.btn.alt{background:var(--soft);color:var(--ink)}
+select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}
+.segmented{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--soft);border-radius:12px;margin:10px 0 18px}
+.segmented button{border:0;background:none;border-radius:9px;padding:9px 3px;font:700 13px Manrope,system-ui;color:var(--mute);cursor:pointer}
+.segmented button.on{background:var(--card);color:var(--acc);box-shadow:0 1px 4px #0001}
+.trend-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 20px}
+.trend-stats div{border-left:1px solid var(--line);padding-left:10px}
+.trend-stats div:first-child{border:0;padding-left:0}
+.trend-stats b{font-size:23px;letter-spacing:-.04em;display:block}
+.trend-stats span{font-size:12px;color:var(--mute)}
+.chart-key{font-size:12px;color:var(--mute);margin:10px 0 0}
+#trendChart{min-height:150px}
+#demoState{background:var(--soft);color:var(--ink);font-size:13px;border-radius:12px;padding:9px 12px;margin-bottom:10px}
+.theme-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.theme-actions button{font:700 13px Manrope,system-ui;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 4px;cursor:pointer}
+.theme-actions button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);background:var(--soft)}
+@media(min-width:600px){main{padding-inline:24px}.summary-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero .kv div{flex-direction:row;justify-content:space-between}.hero .kv{font-size:14px}.hero .ring{--s:132px!important}.hero .ring b{font-size:45px}}
+@media(max-width:350px){main{padding-inline:10px}.hero{padding:14px}.hero .row{gap:10px}.hero .ring{--s:90px!important}.tabs button{font-size:9px}}
 </style></head><body>
-<header><div style="flex:1"><span class="date" id="hdate">Hoy</span><h1 id="htitle">Resumen</h1></div><button class="ib" id="back" aria-label="Volver" style="display:none">‹</button><button class="ib" id="upd" aria-label="Actualizar datos">↻</button></header>
-<main>
+<header><div style="flex:1"><div class="brand"><i></i>Pulso</div><h1 id="htitle">Hoy</h1><span class="date" id="hdate">Hoy</span></div><button class="ib" id="back" aria-label="Volver" style="display:none">‹</button><button class="ib" id="upd" aria-label="Actualizar datos">↻</button></header>
+<main><div id="demoState" hidden>Modo de ejemplo · datos simulados, no son tuyos. <button id="exitDemo" class="btn alt" style="min-height:30px;margin-top:6px;padding:0 10px;font-size:13px">Volver a mis datos</button></div>
 
 <section class="view on" id="v-resumen">
- <div class="card empty" id="nodata"><div class="big" style="font-size:28px">Sin datos todavía</div><p class="mute">Corre tu Atajo «Mi salud» y luego toca ↻ arriba para pegar los datos. O mira un ejemplo.</p><div class="stack"><button class="btn" id="demo">Ver ejemplo</button></div></div>
+ <div class="card empty" id="nodata"><div class="big" style="font-size:28px">Sin datos todavía</div><p class="mute">Corre tu Atajo «Mi salud» y luego toca ↻ arriba para pegar los datos. O mira un ejemplo.</p><div class="stack"><button class="btn" data-go="datos">Importar datos</button><button class="btn alt" id="demo">Ver ejemplo</button></div></div>
  <div id="dash" style="display:none">
-  <div class="card coach tap" data-go="coach"><div class="ch">✦ Coach</div><div id="coachShort"></div></div>
-  <div class="card tap" data-go="preparacion"><div class="ch">Preparación para entrenar ≈</div><div class="row"><div class="ring" id="rRd" style="--s:104px"><div><b id="tRd">–</b><span id="tRdL"></span></div></div><div class="kv" id="kRd"></div></div></div>
-  <div class="card tap" data-go="energia"><div class="ch">⚡ Energía ≈</div><div class="row" style="justify-content:space-between"><div class="big" id="tEn">–<small>%</small></div><span class="pill" id="pEn"></span></div><div class="bat"><i id="bEn"></i></div></div>
-  <div class="g2">
+  <div class="card hero tap" data-go="preparacion"><div class="ch">Preparación para entrenar ≈</div><div class="row"><div class="ring" id="rRd" style="--s:104px"><div><b id="tRd">–</b><span id="tRdL"></span></div></div><div class="kv" id="kRd"></div></div></div>
+  <div class="card energy-card tap" data-go="energia"><div class="ch">⚡ Energía ≈</div><div class="row" style="justify-content:space-between"><div class="big" id="tEn">–<small>%</small></div><span class="pill" id="pEn"></span></div><div class="bat"><i id="bEn"></i></div></div>
+  <h2 class="section-heading">Tu recuperación y actividad</h2>
+  <div class="g2 summary-grid">
    <div class="card tap" data-go="recuperacion"><div class="ch">Recuperación</div><div class="ring" id="rRec" style="--s:110px;margin:4px auto"><div><b id="tRec">–</b><span>%</span></div></div></div>
    <div class="card tap" data-go="sueno"><div class="ch">Sueño</div><div class="ring" id="rSl" style="--s:110px;margin:4px auto;--c:var(--b)"><div><b id="tSl">–</b><span>horas</span></div></div></div>
    <div class="card tap" data-go="esfuerzo"><div class="ch">Esfuerzo</div><div class="ring" id="rStr" style="--s:110px;margin:4px auto;--c:var(--o)"><div><b id="tStr">–</b><span>de 21</span></div></div></div>
    <div class="card tap" data-go="estres"><div class="ch">Estrés</div><div class="big" id="tSt" style="margin-top:14px">–</div><div class="lab" id="lSt"></div></div>
   </div>
+  <div class="card coach tap" data-go="coach" style="margin-top:12px"><div class="ch">Coach · basado en reglas</div><div id="coachShort"></div></div>
   <div class="card tap" data-go="carga" style="margin-top:12px"><div class="ch">Carga de entrenamiento</div><div class="row" style="justify-content:space-between"><div><div class="big" style="font-size:30px" id="tLd">–</div><div class="mute" id="sLd"></div></div><div class="kv" style="max-width:170px" id="kLd"></div></div></div>
   <div class="card tap" data-go="signos"><div class="ch">Signos vitales nocturnos</div><div class="kv" id="kVit0"></div></div>
   <p class="mute" style="text-align:center" id="stamp"></p>
  </div>
 </section>
 
+<section class="view" id="v-entreno">
+ <div class="hub-grid">
+  <div class="card tap" data-go="carga"><div class="ch">Carga reciente</div><b class="hub-value" id="hubLoad">—</b><span class="mute">Estimación por energía activa</span></div>
+  <div class="card tap" data-go="esfuerzo"><div class="ch">Esfuerzo</div><b class="hub-value" id="hubStrain">—</b><span class="mute">Escala estimada / 21</span></div>
+  <div class="card"><div class="ch">Energía activa</div><b class="hub-value" id="hubKcal">—</b><span class="mute">kcal registradas hoy</span></div>
+  <div class="card"><div class="ch">Pasos</div><b class="hub-value" id="hubSteps">—</b><span class="mute">Registrados hoy</span></div>
+ </div>
+ <div class="card menu-list"><button class="menu-row" data-go="preparacion"><div>Preparación para entrenar<span>Recuperación y descanso restante</span></div><strong>›</strong></button><button class="menu-row" data-go="coach"><div>Coach<span>Resumen basado en reglas</span></div><strong>›</strong></button><button class="menu-row" data-go="tendencias"><div>Historial de actividad<span>Consulta las mediciones registradas</span></div><strong>›</strong></button></div>
+</section>
+<section class="view" id="v-salud">
+ <div class="hub-grid">
+  <div class="card tap" data-go="recuperacion"><div class="ch">VFC</div><b class="hub-value" id="hubHrv">—</b><span class="mute">Último registro · ms</span></div>
+  <div class="card tap" data-go="signos"><div class="ch">Pulso en reposo</div><b class="hub-value" id="hubRhr">—</b><span class="mute">Último registro · lpm</span></div>
+  <div class="card tap" data-go="sueno"><div class="ch">Sueño</div><b class="hub-value" id="hubSleep">—</b><span class="mute">Última noche · horas</span></div>
+  <div class="card tap" data-go="signos"><div class="ch">SpO₂</div><b class="hub-value" id="hubSpo">—</b><span class="mute">Último registro · %</span></div>
+ </div>
+ <div class="card menu-list"><button class="menu-row" data-go="recuperacion"><div>Recuperación<span>VFC y pulso respecto a tu base</span></div><strong>›</strong></button><button class="menu-row" data-go="energia"><div>Energía<span>Estimación según descanso y esfuerzo</span></div><strong>›</strong></button><button class="menu-row" data-go="estres"><div>Estrés<span>Estimación basada en tus mediciones</span></div><strong>›</strong></button><button class="menu-row" data-go="signos"><div>Signos vitales<span>Respiración y oxígeno en sangre</span></div><strong>›</strong></button></div>
+</section>
+<section class="view" id="v-tendencias">
+ <div class="card">
+ <label class="ch" for="trendMetric">Medición</label><select id="trendMetric"><option value="hrv">VFC (ms)</option><option value="rhr">Pulso en reposo (lpm)</option><option value="kcal">Energía activa (kcal)</option><option value="steps">Pasos</option><option value="spo">Oxígeno en sangre (%)</option><option value="resp">Respiración (rpm)</option></select>
+ <div class="segmented" aria-label="Periodo"><button data-range="14" aria-pressed="false">14 días</button><button data-range="42" class="on" aria-pressed="true">6 semanas</button><button data-range="90" aria-pressed="false">90 días</button></div>
+ <div class="trend-stats"><div><span>Último</span><b id="trendLast">—</b></div><div><span>Promedio</span><b id="trendAvg">—</b></div><div><span>Registros</span><b id="trendCount">0</b></div></div>
+ <div id="trendChart" role="img" aria-label="Gráfico histórico"></div><p class="chart-key" id="trendRange"></p>
+ </div>
+</section>
 <section class="view" id="v-coach"><div class="card coach"><div class="ch">✦ Coach</div><div id="coachLong"></div></div><p class="mute">Consejos generados con reglas a partir de tus datos. No sustituyen el criterio de un profesional de salud.</p></section>
 
 <section class="view" id="v-preparacion">
@@ -153,6 +248,7 @@ details summary{cursor:pointer;color:var(--acc);font-weight:700;margin-top:6px}
 <section class="view" id="v-signos"><div class="card"><div class="kv" id="kVit"></div></div><p class="mute">Valores de la última noche registrada que Zepp envió a Salud.</p></section>
 
 <section class="view" id="v-datos">
+ <div class="card"><div class="ch">Apariencia</div><div class="theme-actions"><button data-theme-choice="auto">Sistema</button><button data-theme-choice="light">Claro</button><button data-theme-choice="dark">Oscuro</button></div></div>
  <div class="card"><div class="ch">Actualizar datos</div><p class="mute">Lo normal: toca el ícono del Atajo «Pulso» y los datos llegan solos. Si no, corre el Atajo y pega aquí. Se guarda un historial en este teléfono.</p>
  <div class="stack"><button class="btn" id="paste">Pegar del portapapeles</button><textarea id="raw" placeholder="Si el botón no funciona: mantén presionado aquí y elige Pegar"></textarea><button class="btn alt" id="go">Calcular con lo pegado</button><button class="btn alt" id="demo2">Ver ejemplo</button><button class="btn alt" id="wipe">Borrar historial de este teléfono</button></div>
  <p class="mute" id="msg" role="status"></p><p class="mute" id="legacyWarning" hidden>Tu historial anterior pudo contener datos de ejemplo. No se han eliminado: exporta una copia y revisa las fechas antes de decidir si quieres borrarlo.</p></div>
@@ -161,18 +257,18 @@ details summary{cursor:pointer;color:var(--acc);font-weight:700;margin-top:6px}
 </section>
 
 </main>
-<nav class="tabs" id="tabs">
- <button data-go="resumen" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.1 3.2 4 7 4c2.1 0 3.5 1.2 5 3 1.5-1.8 2.9-3 5-3 3.8 0 6.1 4.1 4.6 7.7C19.5 16.4 12 21 12 21z"/></svg>Resumen</button>
- <button data-go="carga"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 17l5-6 4 3 6-8 3 3"/></svg>Carga</button>
- <button data-go="sueno"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5z"/></svg>Sueño</button>
- <button data-go="coach"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3z"/></svg>Coach</button>
- <button data-go="datos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Datos</button>
+<nav class="tabs" id="tabs" aria-label="Navegación principal">
+ <button data-go="resumen" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3z M9 20v-7h6v7"/></svg>Hoy</button>
+ <button data-go="entreno"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Entrenamiento</button>
+ <button data-go="salud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>Salud</button>
+ <button data-go="tendencias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 4 2 5-7"/></svg>Tendencias</button>
+ <button data-go="datos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>Perfil</button>
 </nav>
 <script>
 {
 const $=i=>document.getElementById(i);
-const TITLES={resumen:'Resumen',coach:'Coach',preparacion:'Preparación',energia:'Energía',recuperacion:'Recuperación',sueno:'Sueño',esfuerzo:'Esfuerzo',estres:'Estrés',carga:'Carga',signos:'Signos vitales',datos:'Datos'};
-const TABS=['resumen','carga','sueno','coach','datos'];
+const TITLES={resumen:'Hoy',entreno:'Entrenamiento',salud:'Salud',tendencias:'Tendencias',coach:'Coach',preparacion:'Preparación',energia:'Energía',recuperacion:'Recuperación',sueno:'Sueño',esfuerzo:'Esfuerzo',estres:'Estrés',carga:'Carga',signos:'Signos vitales',datos:'Perfil'};
+const TABS=['resumen','entreno','salud','tendencias','datos'];
 // ---------- parse ----------
 const MES={jan:0,ene:0,feb:1,mar:2,apr:3,abr:3,may:4,jun:5,jul:6,aug:7,ago:7,sep:8,set:8,oct:9,nov:10,dec:11,dic:11};
 function pDate(s){s=s.toLowerCase();let d,m,y,h=0,mi=0,r;
@@ -292,13 +388,41 @@ function pmcChart(p){
  const mx=Math.max(...pts.map(x=>Math.max(x.atl,x.ctl)))*1.1,mn=Math.min(0,...pts.map(x=>x.tsb))*1.1,sy=v=>Hh-(v-mn)/(mx-mn)*Hh,sx=i=>i/(pts.length-1)*(W-4)+2;
  const line=(f,c,w)=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" points="${pts.map((x,i)=>sx(i)+','+sy(f(x))).join(' ')}"/>`;
  el.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" height="${Hh}"><line x1="0" x2="${W}" y1="${sy(0)}" y2="${sy(0)}" stroke="currentColor" opacity=".2"/>${line(x=>x.tsb,'var(--g)',2)}${line(x=>x.ctl,'var(--b)',3)}${line(x=>x.atl,'var(--r)',2.5)}</svg>`}
+// ---------- dashboard hubs and measured trends ----------
+let trendDays=42;
+function renderHubs(db,r){
+ const last=o=>{const d=Object.keys(o||{}).sort().pop();return d?o[d]:null};
+ const v=db?last(db.spo):null;
+ const fields={hubLoad:r?r.state.n:'—',hubStrain:r?f1(r.strain):'—',hubKcal:db?f0(db.kcal[key(new Date())]):'—',hubSteps:db?f0(db.steps[key(new Date())]):'—',hubHrv:db?f0(last(db.hrv)):'—',hubRhr:db?f0(last(db.rhr)):'—',hubSleep:r?.sl?f1(r.sl.h):'—',hubSpo:v==null?'—':f1(v<=1?v*100:v)};
+ for(const [id,val] of Object.entries(fields))$(id).textContent=val;
+}
+function renderTrend(db){
+ const metric=$('trendMetric').value, end=new Date();end.setHours(0,0,0,0);
+ const start=new Date(end);start.setDate(start.getDate()-trendDays+1);
+ const entries=Object.entries(db?.[metric]||{}).filter(([k,v])=>k>=key(start)&&k<=key(end)&&Number.isFinite(v)).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>[k,metric==='spo'&&v<=1?v*100:v]);
+ const vals=entries.map(e=>e[1]), label=$('trendMetric').selectedOptions[0].textContent;
+ $('trendLast').textContent=vals.length?f1(vals.at(-1)):'—';$('trendAvg').textContent=vals.length?f1(mean(vals)):'—';$('trendCount').textContent=vals.length;
+ $('trendRange').textContent=start.toLocaleDateString('es',{day:'numeric',month:'short'})+' – '+end.toLocaleDateString('es',{day:'numeric',month:'short'})+' · Solo mediciones registradas';
+ const el=$('trendChart');if(!vals.length){el.innerHTML='<p class="mute">No hay mediciones para este período.</p>';el.setAttribute('aria-label','Sin datos');return}
+ const W=340,H=180,left=45,right=12,top=10,bottom=24;
+ let lo=Math.min(...vals),hi=Math.max(...vals);const pad=Math.max((hi-lo)*.15,Math.abs(hi)*.025,.25);lo-=pad;hi+=pad;
+ const sx=k=>left+(W-left-right)*Math.round((new Date(k+'T00:00')-start)/86400000)/(trendDays-1),sy=v=>top+(H-top-bottom)*(hi-v)/(hi-lo);
+ let chart='<svg viewBox="0 0 '+W+' '+H+'" role="presentation">';
+ for(let i=0;i<4;i++){const v=lo+(hi-lo)*i/3,y=sy(v);chart+='<line x1="'+left+'" x2="'+(W-right)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)" stroke-dasharray="3 4"/><text x="'+(left-6)+'" y="'+(y+4)+'" text-anchor="end" fill="var(--mute)" font-size="10">'+esc(f1(v))+'</text>'}
+ let prev=null;for(const [k,v] of entries){if(prev&&Math.round((new Date(k+'T00:00')-new Date(prev[0]+'T00:00'))/86400000)===1)chart+='<line x1="'+sx(prev[0])+'" y1="'+sy(prev[1])+'" x2="'+sx(k)+'" y2="'+sy(v)+'" stroke="var(--acc)" stroke-width="2.5"/>';chart+='<circle cx="'+sx(k)+'" cy="'+sy(v)+'" r="3" fill="var(--acc)"><title>'+esc(k+': '+f1(v))+'</title></circle>';prev=[k,v]}
+ chart+='<text x="'+left+'" y="'+(H-5)+'" fill="var(--mute)" font-size="11">'+esc(start.toLocaleDateString('es',{day:'numeric',month:'short'}))+'</text><text x="'+(W-right)+'" y="'+(H-5)+'" fill="var(--mute)" font-size="11" text-anchor="end">'+esc(end.toLocaleDateString('es',{day:'numeric',month:'short'}))+'</text></svg>';
+ el.innerHTML=chart;el.setAttribute('aria-label',label+', '+entries.length+' registros, promedio '+f1(mean(vals)));
+}
 // ---------- render ----------
 let R=null;
 function render(db){
  $('legacyWarning').hidden=!db?.possibleExampleData;
- if(!db||!Object.keys(db.hrv).length&&!db.sleep.length){$('nodata').style.display='block';$('dash').style.display='none';return}
+ $('demoState').hidden=!db?.demo;
+ $('hdate').textContent=new Date().toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});
+ renderTrend(db);
+ if(!db||!Object.keys(db.hrv).length&&!db.sleep.length){$('nodata').style.display='block';$('dash').style.display='none';renderHubs(db,null);R=null;return}
  $('nodata').style.display='none';$('dash').style.display='block';
- const r=R=compute(db);
+ const r=R=compute(db);renderHubs(db,r);
  const now=new Date();$('hdate').textContent=now.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'short'});
  $('stamp').textContent=db.demo?'Datos de ejemplo inventados, no son tuyos.':'Datos actualizados '+new Date(db.at).toLocaleString('es',{weekday:'short',hour:'numeric',minute:'2-digit'})+' · ≈ = estimación propia'+(db.possibleExampleData?' · Atención: una versión anterior pudo mezclar datos de ejemplo con los reales.':'');
  // readiness
@@ -364,11 +488,17 @@ function render(db){
 }
 // ---------- nav ----------
 let cur='resumen';
-function go(v,push=true){if(!TITLES[v])v='resumen';cur=v;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+function go(v,push=true){if(!TITLES[v])v='resumen';if(!TABS.includes(v)&&!R)v='resumen';cur=v;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
  $('htitle').textContent=TITLES[v];$('back').style.display=TABS.includes(v)?'none':'grid';
- document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));
- if(push&&location.hash!=='#'+v)history.pushState(null,'','#'+v);try{scrollTo(0,0)}catch(e){}if(DB)render(DB)}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go)});
+ const parent={preparacion:'entreno',carga:'entreno',esfuerzo:'entreno',coach:'entreno',energia:'salud',recuperacion:'salud',sueno:'salud',estres:'salud',signos:'salud'}[v]||v;
+ document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.go===parent);if(b.dataset.go===parent)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ if(push&&location.hash!=='#'+v)history.pushState(null,'','#'+v);try{scrollTo(0,0)}catch(e){}render(DB)}
+document.querySelectorAll('.card.tap').forEach(e=>{e.tabIndex=0;e.setAttribute('role','button');e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go(e.dataset.go)}})});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go);const r=e.target.closest('[data-range]');if(r){trendDays=Number(r.dataset.range);document.querySelectorAll('[data-range]').forEach(b=>{b.classList.toggle('on',b===r);b.setAttribute('aria-pressed',String(b===r))});renderTrend(DB)}const theme=e.target.closest('[data-theme-choice]');if(theme)applyTheme(theme.dataset.themeChoice)});
+function applyTheme(theme){if(!['auto','light','dark'].includes(theme))theme='auto';if(theme==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme;try{localStorage.setItem('pulso_theme',theme)}catch(e){}document.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===theme)))}
+$('trendMetric').addEventListener('change',()=>renderTrend(DB));
+$('exitDemo').addEventListener('click',()=>{DB=load();render(DB);go('resumen')});
+try{applyTheme(localStorage.getItem('pulso_theme')||'auto')}catch(e){applyTheme('auto')}
 $('back').addEventListener('click',()=>history.length>1?history.back():go('resumen'));
 addEventListener('popstate',()=>go(location.hash.slice(1)||'resumen',false));
 $('upd').addEventListener('click',()=>go('datos'));
