@@ -155,7 +155,8 @@ details summary{cursor:pointer;color:var(--acc);font-weight:700;margin-top:6px}
 <section class="view" id="v-datos">
  <div class="card"><div class="ch">Actualizar datos</div><p class="mute">Lo normal: toca el ícono del Atajo «Pulso» y los datos llegan solos. Si no, corre el Atajo y pega aquí. Se guarda un historial en este teléfono.</p>
  <div class="stack"><button class="btn" id="paste">Pegar del portapapeles</button><textarea id="raw" placeholder="Si el botón no funciona: mantén presionado aquí y elige Pegar"></textarea><button class="btn alt" id="go">Calcular con lo pegado</button><button class="btn alt" id="demo2">Ver ejemplo</button><button class="btn alt" id="wipe">Borrar historial de este teléfono</button></div>
- <p class="mute" id="msg"></p></div>
+ <p class="mute" id="msg" role="status"></p><p class="mute" id="legacyWarning" hidden>Tu historial anterior pudo contener datos de ejemplo. No se han eliminado: exporta una copia y revisa las fechas antes de decidir si quieres borrarlo.</p></div>
+ <div class="card"><div class="ch">Copia de seguridad</div><p class="mute">Guarda tus mediciones en un archivo JSON. Puedes recuperarlas en otro dispositivo sin modificar el Atajo.</p><div class="stack"><button class="btn" id="backup">Exportar historial</button><button class="btn alt" id="restore">Importar copia</button><input type="file" id="backupFile" accept=".json,application/json" hidden></div><p class="mute" id="backupMsg" role="status"></p></div>
  <details class="card"><summary>Qué datos llegaron</summary><pre id="diag" style="white-space:pre-wrap;font-size:12px"></pre></details>
 </section>
 
@@ -181,23 +182,39 @@ function pDate(s){s=s.toLowerCase();let d,m,y,h=0,mi=0,r;
  else if(r=s.match(/(\d{4})-(\d{2})-(\d{2})/)){y=+r[1];m=+r[2]-1;d=+r[3]}
  if(y==null||m==null)return null;
  if(r=s.match(/(\d{1,2}):(\d{2})(?::\d{2})?\s*(a\.?\s?m\.?|p\.?\s?m\.?)?/)){h=+r[1];mi=+r[2];const ap=(r[3]||'').replace(/[\s.]/g,'');if(ap==='pm'&&h<12)h+=12;if(ap==='am'&&h===12)h=0}
- return new Date(y,m,d,h,mi)}
+ const date=new Date(y,m,d,h,mi);return date.getFullYear()===y&&date.getMonth()===m&&date.getDate()===d&&date.getHours()===h&&date.getMinutes()===mi?date:null}
 function pNum(s){s=String(s).replace(/[^\d,.\-]/g,'');if(s.includes(',')&&s.includes('.')){s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'')}else s=s.replace(',','.');const n=parseFloat(s);return isNaN(n)?null:n}
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-function sections(txt){const S={};let cur=null;for(const l of txt.split(/\r?\n/)){const t=l.trim();if(!t)continue;if(t[0]==='#'){const m=t.slice(1).trim().match(/^(\S+)\s*(.*)$/);cur=m[1].toUpperCase();S[cur]=S[cur]||[];if(m[2])S[cur].push(m[2])}else if(cur)S[cur].push(t)}return S}
+function sections(txt){const S={};let cur=null;for(const l of txt.split(/\r?\n/)){const t=l.trim();if(!t)continue;if(t[0]==='#'){const m=t.slice(1).trim().match(/^(\S+)\s*(.*)$/);if(!m){cur=null;continue}cur=m[1].toUpperCase();S[cur]=S[cur]||[];if(m[2])S[cur].push(m[2])}else if(cur)S[cur].push(t)}return S}
 function series(S,n,skip0){const v=S[n+'_V']||[],d=S[n+'_D']||[],o={};for(let i=0;i<Math.min(v.length,d.length);i++){const dt=pDate(d[i]),x=pNum(v[i]);if(dt&&x!=null&&!(skip0&&x===0))o[key(dt)]=x}return o}
 // ---------- store ----------
 const SK='pulso_v1';
-function load(){try{return JSON.parse(localStorage.getItem(SK))||null}catch(e){return null}}
-function save(db){try{localStorage.setItem(SK,JSON.stringify(db))}catch(e){}}
+function load(){try{const db=JSON.parse(localStorage.getItem(SK))||null;if(db?.demo){delete db.demo;db.possibleExampleData=true}return db}catch(e){return null}}
+function save(db){try{const raw=localStorage.getItem(SK);if(raw!==null)JSON.parse(raw);localStorage.setItem(SK,JSON.stringify(db));return true}catch(e){return false}}
+const METRICS=['hrv','rhr','kcal','steps','spo','resp'];
+function validBackup(db){
+ if(!db||typeof db!=='object'||db.demo||!Array.isArray(db.sleep)||!METRICS.every(k=>db[k]&&typeof db[k]==='object'&&!Array.isArray(db[k])))return false;
+ return METRICS.every(k=>Object.entries(db[k]).every(([d,v])=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(v)))&&db.sleep.every(x=>Array.isArray(x)&&x.length===3&&Number.isFinite(x[0])&&Number.isFinite(x[1])&&x[1]>x[0]&&typeof x[2]==='string');
+}
+function mergeBackup(current, incoming){
+ const result={hrv:{},rhr:{},kcal:{},steps:{},spo:{},resp:{},sleep:[],at:Date.now()};
+ for(const k of METRICS)result[k]={...(incoming[k]||{}),...(current?.[k]||{})};
+ const intervals=new Map();for(const x of [...incoming.sleep,...(current?.sleep||[])])intervals.set(x[0]+':'+x[1],x);
+ result.sleep=[...intervals.values()].sort((a,b)=>a[0]-b[0]);if(current?.possibleExampleData||incoming.possibleExampleData)result.possibleExampleData=true;return result;
+}
+function meaningful(txt){
+ if(typeof txt!=='string')return false;
+ const S=sections(txt);
+ return ['VFC','FCR','ENERGIA','PASOS','SPO2','RESP'].some(k=>Object.keys(series(S,k,k!=='ENERGIA'&&k!=='PASOS')).length)|| (S.SUENO_I||[]).some((v,i)=>{const a=pDate(v),b=pDate((S.SUENO_F||[])[i]||'');return a&&b&&b>a});
+}
 function ingest(txt,db){
  const S=sections(txt);db=db||{hrv:{},rhr:{},kcal:{},steps:{},spo:{},resp:{},sleep:[],at:null};
  const add=(k,o)=>Object.assign(db[k],o);
  add('hrv',series(S,'VFC',1));add('rhr',series(S,'FCR',1));add('kcal',series(S,'ENERGIA'));add('steps',series(S,'PASOS'));add('spo',series(S,'SPO2',1));add('resp',series(S,'RESP',1));
  const si=S.SUENO_I||[],sf=S.SUENO_F||[],st=S.SUENO_T||[],sl=[];
  for(let i=0;i<Math.min(si.length,sf.length);i++){const a=pDate(si[i]),b=pDate(sf[i]);if(a&&b&&b>a)sl.push([+a,+b,(st[i]||'').toLowerCase()])}
- if(sl.length){const lo=Math.min(...sl.map(x=>x[0]));db.sleep=db.sleep.filter(x=>x[0]<lo).concat(sl).slice(-600)}
- for(const k of['hrv','rhr','kcal','steps','spo','resp']){const ks=Object.keys(db[k]).sort().slice(-180);db[k]=Object.fromEntries(ks.map(x=>[x,db[k][x]]))}
+ if(sl.length){db.sleep=db.sleep.filter(x=>!sl.some(y=>x[0]<y[1]&&x[1]>y[0])).concat(sl).sort((a,b)=>a[0]-b[0])}
+ // Preserve full history for trend analysis; the user can export a backup.
  db.at=Date.now();db.diag=Object.entries(S).map(([k,v])=>k+': '+v.length).join(' · ');
  return db}
 // ---------- math ----------
@@ -278,11 +295,12 @@ function pmcChart(p){
 // ---------- render ----------
 let R=null;
 function render(db){
+ $('legacyWarning').hidden=!db?.possibleExampleData;
  if(!db||!Object.keys(db.hrv).length&&!db.sleep.length){$('nodata').style.display='block';$('dash').style.display='none';return}
  $('nodata').style.display='none';$('dash').style.display='block';
  const r=R=compute(db);
  const now=new Date();$('hdate').textContent=now.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'short'});
- $('stamp').textContent='Datos actualizados '+new Date(db.at).toLocaleString('es',{weekday:'short',hour:'numeric',minute:'2-digit'})+' · ≈ = estimación propia';
+ $('stamp').textContent=db.demo?'Datos de ejemplo inventados, no son tuyos.':'Datos actualizados '+new Date(db.at).toLocaleString('es',{weekday:'short',hour:'numeric',minute:'2-digit'})+' · ≈ = estimación propia'+(db.possibleExampleData?' · Atención: una versión anterior pudo mezclar datos de ejemplo con los reales.':'');
  // readiness
  const [rl,rc]=lvl(r.ready);ring('rRd',r.ready,rc);$('tRd').textContent=r.ready;$('tRdL').textContent=rl;
  kv('kRd',[['Recuperación',r.rec+' %'],['Descanso restante',r.restH+' h'],['Estado de carga',r.state.n]]);
@@ -356,12 +374,29 @@ addEventListener('popstate',()=>go(location.hash.slice(1)||'resumen',false));
 $('upd').addEventListener('click',()=>go('datos'));
 // ---------- data actions ----------
 let DB=load();
-function accept(txt){if(!txt||!txt.includes('#')){$('msg').textContent='No encontré datos del Atajo en lo pegado.';return}
- DB=ingest(txt,DB);save(DB);$('msg').textContent='Listo: datos guardados.';$('raw').value='';go('resumen')}
+function accept(txt){if(!meaningful(txt)){$('msg').textContent='No encontré mediciones válidas del Atajo en lo pegado.';return}
+ const real=load();if(real&&!validBackup(real)){$('msg').textContent='El historial actual no es válido; no se ha sobrescrito.';return}
+ const next=ingest(txt,real);
+ if(!save(next)){$('msg').textContent='No se pudo guardar. Tu historial anterior se conserva. Exporta una copia antes de continuar.';return}
+ DB=next;$('msg').textContent='Listo: datos guardados.';$('raw').value='';go('resumen')}
 $('paste').addEventListener('click',async()=>{try{const t=await navigator.clipboard.readText();accept(t)}catch(e){$('msg').textContent='Este navegador no deja leer el portapapeles. Pega a mano en el recuadro.'}});
 $('go').addEventListener('click',()=>accept($('raw').value));
 $('raw').addEventListener('paste',()=>setTimeout(()=>accept($('raw').value),60));
-$('wipe').addEventListener('click',()=>{try{localStorage.removeItem(SK)}catch(e){}DB=null;render(null);$('msg').textContent='Historial borrado.'});
+$('wipe').addEventListener('click',()=>{if(!confirm('¿Borrar todo el historial real de Pulso de este dispositivo? Exporta una copia antes.'))return;try{localStorage.removeItem(SK)}catch(e){$('msg').textContent='No se pudo borrar.';return}DB=null;render(null);$('diag').textContent='';$('msg').textContent='Historial borrado.'});
+$('backup').addEventListener('click',()=>{
+ const real=load();if(!validBackup(real)){$('backupMsg').textContent='No hay historial real válido para exportar.';return}
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({format:'pulso-backup',version:1,data:real},null,2)],{type:'application/json'}));
+ a.href=url;a.download='pulso-respaldo-'+key(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);$('backupMsg').textContent='Copia preparada para guardar.';
+});
+$('restore').addEventListener('click',()=>$('backupFile').click());
+$('backupFile').addEventListener('change',async()=>{
+ const file=$('backupFile').files[0];if(!file)return;
+ try{const b=JSON.parse(await file.text());if(b.format!=='pulso-backup'||b.version!==1||!validBackup(b.data))throw Error('Copia incompatible o dañada.');
+ const current=load();if(current&&!validBackup(current))throw Error('El historial actual no es válido; no se ha sobrescrito.');
+ const next=mergeBackup(current,b.data);if(!save(next))throw Error('No se pudo guardar la copia.');
+ DB=next;render(DB);$('backupMsg').textContent='Copia importada. Se conservaron tus datos existentes en fechas coincidentes.';
+ }catch(e){$('backupMsg').textContent=e.message||'No se pudo recuperar la copia.'}finally{$('backupFile').value=''}
+});
 function demo(){const txt=[],D=i=>{const t=new Date();t.setDate(t.getDate()-i);return t.getDate()+'/'+(t.getMonth()+1)+'/'+t.getFullYear()+' at 12:00 AM'};
  const ser=(n,f,days=42)=>{txt.push('#'+n+'_V');for(let i=days-1;i>=0;i--)txt.push(String(f(i)));txt.push('#'+n+'_D');for(let i=days-1;i>=0;i--)txt.push(D(i))};
  ser('VFC',i=>i===0?62:72+Math.round(8*Math.sin(i*.9)));ser('FCR',i=>i===0?61:56+(i%3));ser('ENERGIA',i=>i<5?520+((i*53)%160):260+((i*37)%170));ser('PASOS',i=>6500+((i*911)%5200));ser('SPO2',()=>0.97,7);ser('RESP',()=>14.6,7);
@@ -370,9 +405,10 @@ function demo(){const txt=[],D=i=>{const t=new Date();t.setDate(t.getDate()-i);r
  DB=ingest(txt.join('\n'),null);DB.demo=1;render(DB);go('resumen');$('stamp').textContent='Datos de ejemplo inventados, no son tuyos.'}
 $('demo').addEventListener('click',demo);$('demo2').addEventListener('click',demo);
 addEventListener('resize',()=>DB&&render(DB));
-try{const ib=localStorage.getItem('pulso_inbox');if(ib){localStorage.removeItem('pulso_inbox');if(ib.includes('#')){DB=ingest(ib,DB);save(DB)}}}catch(e){}
-if(location.hash.startsWith('#d=')){let t='';try{t=decodeURIComponent(location.hash.slice(3))}catch(e){}history.replaceState(null,'',location.pathname);if(t.includes('#')){DB=ingest(t,DB);save(DB)}}
+try{const ib=localStorage.getItem('pulso_inbox');if(ib){if(ib.includes('#')){if(meaningful(ib)&&(!DB||validBackup(DB))){const next=ingest(ib,load());if(save(next)){DB=next;localStorage.removeItem('pulso_inbox')}else $('msg').textContent='No se pudo guardar la importación automática.'}}}}catch(e){}
+if(location.hash.startsWith('#d=')){let t='';try{t=decodeURIComponent(location.hash.slice(3))}catch(e){}history.replaceState(null,'',location.pathname);if(t.includes('#')){if(meaningful(t)&&(!DB||validBackup(DB))){const next=ingest(t,load());if(save(next))DB=next;else $('msg').textContent='No se pudo guardar la importación automática.'}}}
 render(DB);go(location.hash.slice(1)||'resumen',false);
 }
 </script>
 </body></html>
+
