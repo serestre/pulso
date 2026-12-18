@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pulso">
-<meta name="theme-color" content="#f2f5f3">
+<meta name="theme-color" content="#fbf1f5">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
@@ -78,30 +78,31 @@ details summary{cursor:pointer;color:var(--acc);font-weight:700;margin-top:6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* Pulso 2.0 — responsive dashboard */
-:root{--bg:light-dark(#f2f5f3,#101916);--card:light-dark(#ffffff,#192521);--ink:light-dark(#142921,#eff6f1);--mute:light-dark(#596d63,#a4b8ae);--line:light-dark(#dce6e0,#2e4037);--soft:light-dark(#eaf1ed,#25372e);--acc:light-dark(#11694e,#9ce5bf);--g:light-dark(#168354,#79dba3);--y:light-dark(#9c650b,#efbb67);--o:light-dark(#b44d2c,#ffa180);--r:light-dark(#ba3e45,#ff9898);--b:light-dark(#365fc0,#9bb7ff);--p:light-dark(#7756a9,#c3a5ef);--t:light-dark(#087986,#77d5d6)}
+:root{--bg:light-dark(#fbf1f5,#21141e);--card:light-dark(#ffffff,#30202c);--ink:light-dark(#392637,#fff3f9);--mute:light-dark(#786174,#cdb4c5);--line:light-dark(#eddee7,#50384c);--soft:light-dark(#f6e7ef,#422d3e);--acc:light-dark(#a13f6c,#f9b6d6);--g:light-dark(#168354,#79dba3);--y:light-dark(#9c650b,#efbb67);--o:light-dark(#b44d2c,#ffa180);--r:light-dark(#ba3e45,#ff9898);--b:light-dark(#7959b7,#c7b2ff);--p:light-dark(#a85589,#f3a9d8);--t:light-dark(#087986,#77d5d6)}
 body{font-family:Manrope,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
 header{max-width:840px;margin:auto;padding:calc(env(safe-area-inset-top) + 17px) 22px 13px;gap:10px}
 header .brand{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:800;display:flex;align-items:center;gap:7px;margin-bottom:9px}
 header .brand i{width:10px;height:10px;border:3px solid var(--acc);border-radius:50%;display:inline-block}
 header h1{font-size:34px;letter-spacing:-.045em}
 header .date{color:var(--mute);font-weight:600;margin-top:5px;font-size:13px}
-.ib{border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 8px #102b1d08}
+.ib{border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 8px #54203d08}
 main{max-width:800px;padding:5px 18px calc(112px + env(safe-area-inset-bottom))}
-.card{border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 3px 12px #14292105}
+.card{border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 3px 12px #39263705}
 .card.tap:focus-visible{outline:3px solid var(--b);outline-offset:2px}
 .ch{font-size:14px;letter-spacing:-.01em;justify-content:space-between;margin-bottom:12px}
 .ch::after{font-size:24px;line-height:14px;margin-left:auto}
 .g2{gap:10px}
 .big{letter-spacing:-.045em;font-variant-numeric:tabular-nums}
-.hero{--card:#17392e;--ink:#f3fff7;--mute:#b9d2c4;--soft:#335746;--line:#36594a;--g:#a2ebba;--y:#f6c779;--r:#ffa9a9;background:#17392e;color:var(--ink);padding:21px;border:none}
-.hero .ch{color:#e4f4ea;font-size:16px}
+.hero{--card:#66324f;--ink:#fff5fa;--mute:#f0cadc;--soft:#895472;--line:#966682;--g:#ffd2e5;--y:#f6c779;--r:#ffa9a9;background:#66324f;color:var(--ink);padding:21px;border:none}
+.hero .ch{color:#ffeaf3;font-size:16px}
+.hero{background:linear-gradient(145deg,#783c60 0%,#66324f 65%,#54243f 100%)}
 .hero .row{gap:20px}
 .hero .ring{--w:11px}
 .hero .ring b{font-size:39px}
 .hero .kv{font-size:12px;gap:9px}
 .hero .kv div{flex-direction:column;gap:1px}
 .hero .kv b{font-size:15px}
-.hero .mute{color:#b9d2c4}
+.hero .mute{color:#f0cadc}
 .summary-grid .card{padding:14px;min-height:135px}
 .summary-grid .ring{--s:91px!important;--w:8px}
 .summary-grid .ring b{font-size:27px}
@@ -110,7 +111,7 @@ main{max-width:800px;padding:5px 18px calc(112px + env(safe-area-inset-bottom))}
 .energy-card .bat{height:13px;border-radius:8px}
 .energy-card .bat i{border-radius:8px}
 .energy-card .big{font-size:38px}
-.coach{background:light-dark(#e9f4ec,#203829)}
+.coach{background:light-dark(#f9e7ef,#452a3c)}
 .coach .ch{color:var(--acc)}
 .section-heading{font-size:19px;letter-spacing:-.035em;margin:22px 2px 10px}
 .hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
@@ -121,11 +122,11 @@ main{max-width:800px;padding:5px 18px calc(112px + env(safe-area-inset-bottom))}
 .menu-row:last-child{border-bottom:0}
 .menu-row span{font-size:13px;color:var(--mute);display:block;font-weight:500;margin-top:2px}
 .menu-row strong{font-size:22px;color:var(--mute)}
-.tabs{left:0;right:0;bottom:0;border-radius:21px 21px 0 0;padding:8px 9px calc(8px + env(safe-area-inset-bottom));max-width:800px;border:1px solid var(--line);border-bottom:0;box-shadow:0 -4px 24px #112b2020}
+.tabs{left:0;right:0;bottom:0;border-radius:21px 21px 0 0;padding:8px 9px calc(8px + env(safe-area-inset-bottom));max-width:800px;border:1px solid var(--line);border-bottom:0;box-shadow:0 -4px 24px #54203d20}
 .tabs button{color:var(--mute);border-radius:13px;gap:3px;font-size:10px;min-height:54px;padding:7px 2px}
 .tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabs button.on{background:var(--soft);color:var(--acc)}
-.btn{background:var(--acc);color:light-dark(white,#123024);border-radius:12px}
+.btn{background:var(--acc);color:light-dark(white,#442035);border-radius:12px}
 .btn.alt{background:var(--soft);color:var(--ink)}
 select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}
 .segmented{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--soft);border-radius:12px;margin:10px 0 18px}
@@ -151,7 +152,7 @@ select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(-
 .cal-week{color:var(--mute);font-size:11px;font-weight:700;text-align:center;margin-bottom:5px}
 .cal-day{background:var(--soft);border:1px solid transparent;color:var(--ink);border-radius:10px;min-height:42px;font:700 13px Manrope,system-ui;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
 .cal-day.today{border-color:var(--acc)}
-.cal-day.selected{color:light-dark(white,#123024);background:var(--acc)}
+.cal-day.selected{color:light-dark(white,#442035);background:var(--acc)}
 .cal-day i{width:6px;height:6px;border-radius:50%;background:var(--b);display:inline-block}
 .cal-day.selected i{background:currentColor}
 .cal-day .cal-dot-done{background:var(--g)}
@@ -194,8 +195,8 @@ select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(-
    <div class="card tap" data-go="estres"><div class="ch">Estrés</div><div class="big" id="tSt" style="margin-top:14px">–</div><div class="lab" id="lSt"></div></div>
   </div>
   <div class="card coach tap" data-go="coach" style="margin-top:12px"><div class="ch">Coach · basado en reglas</div><div id="coachShort"></div></div>
-  <div class="card tap" data-go="carga" style="margin-top:12px"><div class="ch">Carga de entrenamiento</div><div class="row" style="justify-content:space-between"><div><div class="big" style="font-size:30px" id="tLd">–</div><div class="mute" id="sLd"></div></div><div class="kv" style="max-width:170px" id="kLd"></div></div></div>
-  <div class="card tap" data-go="signos"><div class="ch">Signos vitales nocturnos</div><div class="kv" id="kVit0"></div></div>
+  <div class="card tap" data-go="carga" style="margin-top:12px"><div class="ch">Actividad relativa ≈</div><div class="row" style="justify-content:space-between"><div><div class="big" style="font-size:30px" id="tLd">–</div><div class="mute" id="sLd"></div></div><div class="kv" style="max-width:170px" id="kLd"></div></div></div>
+  <div class="card tap" data-go="signos"><div class="ch">Últimos signos vitales</div><div class="kv" id="kVit0"></div></div>
   <p class="mute" style="text-align:center" id="stamp"></p>
  </div>
 </section>
@@ -208,7 +209,7 @@ select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(-
   <div class="card"><div class="ch">Energía activa</div><b class="hub-value" id="hubKcal">—</b><span class="mute">kcal registradas hoy</span></div>
   <div class="card"><div class="ch">Pasos</div><b class="hub-value" id="hubSteps">—</b><span class="mute">Registrados hoy</span></div>
  </div>
- <div class="card menu-list"><button class="menu-row" data-go="preparacion"><div>Preparación para entrenar<span>Recuperación y descanso restante</span></div><strong>›</strong></button><button class="menu-row" data-go="coach"><div>Coach<span>Resumen basado en reglas</span></div><strong>›</strong></button><button class="menu-row" data-go="tendencias"><div>Historial de actividad<span>Consulta las mediciones registradas</span></div><strong>›</strong></button></div>
+ <div class="card menu-list"><button class="menu-row" data-go="preparacion"><div>Preparación para entrenar<span>Recuperación y cobertura de los datos</span></div><strong>›</strong></button><button class="menu-row" data-go="coach"><div>Coach<span>Resumen basado en reglas</span></div><strong>›</strong></button><button class="menu-row" data-go="tendencias"><div>Historial de actividad<span>Consulta las mediciones registradas</span></div><strong>›</strong></button></div>
 </section>
 <section class="view" id="v-calendario">
  <div class="card">
@@ -251,16 +252,16 @@ select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(-
 
 <section class="view" id="v-preparacion">
  <div class="card"><div class="ring" id="rRd2" style="--s:220px;--w:18px;margin:6px auto"><div><b id="tRd2">–</b><span id="tRd2L"></span></div></div><div class="chips" id="chips"></div></div>
- <div class="card"><div class="ch">⏳ Horas de descanso restantes ≈</div><div class="row"><div class="big" id="tRest">–<small>h</small></div><span class="pill" id="pRest"></span></div><div class="seg" id="segRest" style="--c:var(--r)"></div><div class="seglab"><span>Descansada</span><span>Recuperando</span><span>Suave</span><span>Descanso</span></div><p class="mute" id="sRest"></p></div>
+ <div class="card"><div class="ch">Cobertura de datos de actividad</div><div class="row"><div class="big" id="tRest">–<small>/42</small></div><span class="pill" id="pRest"></span></div><div class="seg" id="segRest" style="--c:var(--r)"></div><div class="seglab"><span>0</span><span>14</span><span>28</span><span>42 días</span></div><p class="mute" id="sRest"></p></div>
  <div class="card"><div id="rdCall"></div></div>
- <div class="card"><div class="ch">Cómo se calcula</div><p class="mute">Suma ponderada de seis factores, cada uno de 0 a 100: recuperación 30 %, sueño 20 %, carga 20 %, estrés 10 %, signos vitales 10 %, energía 10 %. Las horas de descanso salen de la carga del último día exigente frente a tu carga habitual.</p></div>
+ <div class="card"><div class="ch">Cómo se calcula</div><p class="mute">Índice propio: recuperación 75 % + actividad relativa 25 %. Recuperación usa VFC, reposo y sueño. Los pesos son una aproximación no validada; no determina si es seguro entrenar. Exige 14 mediciones previas de VFC y reposo dentro de 42 días, sueño de hoy y cobertura de actividad de 28/42 y 5/7 días. Estos mínimos son criterios internos, no límites clínicos.</p></div>
 </section>
 
 <section class="view" id="v-energia">
  <div class="card"><div class="mute" id="enNow"></div><div class="row"><div class="big" id="tEn2" style="font-size:56px">–</div><span class="pill" id="pEn2"></span></div><div class="bat" style="height:56px"><i id="bEn2"></i></div></div>
- <div class="g2"><div class="card"><div class="mute">Cargada al dormir</div><div class="big" style="font-size:30px;color:var(--g)" id="enUp">–</div></div><div class="card"><div class="mute">Gastada hoy</div><div class="big" style="font-size:30px;color:var(--r)" id="enDown">–</div></div></div>
+ <div class="g2"><div class="card"><div class="mute">Valor inicial estimado</div><div class="big" style="font-size:30px;color:var(--g)" id="enUp">–</div></div><div class="card"><div class="mute">Reducción estimada</div><div class="big" style="font-size:30px;color:var(--r)" id="enDown">–</div></div></div>
  <div class="card coach" style="margin-top:12px"><div class="ch">✦ Coach</div><p id="enCoach"></p></div>
- <div class="card"><div class="ch">Cómo se calcula</div><p class="mute">Empieza en tu recuperación al despertar. Baja unos 1,5 puntos por hora despierta y más con el esfuerzo del día. Es una estimación propia, no una medición.</p></div>
+ <div class="card"><div class="ch">Cómo se calcula</div><p class="mute">Parte del índice estimado de recuperación. Baja unos 1,5 puntos por hora despierta y más con el esfuerzo del día. Es una estimación propia, no una medición.</p></div>
 </section>
 
 <section class="view" id="v-recuperacion">
@@ -273,13 +274,13 @@ select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(-
 <section class="view" id="v-sueno">
  <div class="card"><div class="row"><div class="ring" id="rSl2" style="--s:130px;--c:var(--b)"><div><b id="tSl2">–</b><span>horas</span></div></div><div class="kv" id="kSl"></div></div></div>
  <div class="card"><div class="ch">Fases</div><div id="stages"></div><p class="mute">Si Zepp no envía fases a Salud, aquí sale todo como «sin fase».</p></div>
- <div class="card"><div class="ch">Necesidad de sueño ≈</div><div class="kv" id="kNeed"></div></div>
+ <div class="card"><div class="ch">Sueño frente a una referencia</div><div class="kv" id="kNeed"></div></div>
 </section>
 
 <section class="view" id="v-esfuerzo">
  <div class="card"><div class="ring" id="rStr2" style="--s:200px;--w:18px;margin:6px auto;--c:var(--o)"><div><b id="tStr2">–</b><span>de 21</span></div></div><div class="kv" id="kStr" style="margin-top:12px"></div></div>
  <div class="card"><div class="ch">Calorías activas, 14 días</div><div id="cLoad"></div></div>
- <div class="card"><div class="ch">Cómo se calcula</div><p class="mute">Esfuerzo = 21 × (1 − e^(−kcal de hoy ÷ (1,5 × tu media de 6 semanas))). Así, un día igual a tu media da unos 10; uno muy por encima se acerca a 21.</p></div>
+ <div class="card"><div class="ch">Cómo se calcula</div><p class="mute">Esfuerzo estimado = 21 × (1 − e^(−kcal de hoy ÷ (1,5 × media móvil histórica))). Utiliza energía activa, no mide el esfuerzo fisiológico ni sustituye una carga basada en sesiones.</p></div>
 </section>
 
 <section class="view" id="v-estres">
@@ -289,10 +290,10 @@ select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(-
 </section>
 
 <section class="view" id="v-carga">
- <div class="card"><div class="mute">Estado de forma · hoy</div><div class="big" style="font-size:34px" id="tLd2">–</div><p id="sLd2" class="mute" style="font-size:15px"></p>
-  <div class="hb"><div>Últimos 7 días<div class="mute">aguda</div></div><div class="track" id="trA"></div></div>
-  <div class="hb"><div>Media 6 semanas<div class="mute">crónica</div></div><div class="track" id="trC"></div></div>
-  <p class="mute">Zona verde = carga aguda saludable (0,8 a 1,3 veces tu crónica).</p>
+ <div class="card"><div class="mute">Actividad registrada · hasta ayer</div><div class="big" style="font-size:34px" id="tLd2">–</div><p id="sLd2" class="mute" style="font-size:15px"></p>
+  <div class="hb"><div>Media móvil de 7 días<div class="mute">aguda</div></div><div class="track" id="trA"></div></div>
+  <div class="hb"><div>Media móvil de 42 días<div class="mute">crónica</div></div><div class="track" id="trC"></div></div>
+  <p class="mute">La franja indica una relación descriptiva de 0,8 a 1,3; no es un rango de seguridad.</p>
   <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:10px"><span class="lab">Balance</span><b id="tTsb"></b></div>
   <p id="ldDo"></p></div>
  <div class="card"><div class="ch">Tendencia</div><div id="cPmc"></div><div class="mute" style="display:flex;gap:14px;flex-wrap:wrap"><span style="color:var(--b)">■ Crónica</span><span style="color:var(--r)">■ Aguda</span><span style="color:var(--g)">■ Balance</span></div></div>
@@ -386,7 +387,7 @@ const sd=a=>{const m=mean(a);return a.length>1?Math.sqrt(a.reduce((s,x)=>s+(x-m)
 const f1=x=>x==null||isNaN(x)?'–':(Math.round(x*10)/10).toLocaleString('es');
 const f0=x=>x==null||isNaN(x)?'–':Math.round(x).toLocaleString('es');
 const sgn=x=>(x>0?'+':'')+f0(x);
-function base(o){const ks=Object.keys(o).sort(),last=ks[ks.length-1],prev=ks.filter(k=>k!==last).slice(-42).map(k=>o[k]),mu=mean(prev);return{last,val:o[last],mu,sd:Math.max(sd(prev),(mu||0)*.05),n:prev.length}}
+function base(o,today=key(new Date())){const ks=Object.keys(o).filter(k=>k<=today).sort(),last=ks[ks.length-1],cut=new Date(today+'T00:00');cut.setDate(cut.getDate()-42);const prev=ks.filter(k=>k!==last&&k>=key(cut)).map(k=>o[k]).filter(v=>Number.isFinite(v)&&v>0),mu=mean(prev);return{last,val:o[last],mu,sd:Math.max(sd(prev),(mu||0)*.05),n:prev.length}}
 function merge(iv){iv.sort((a,b)=>a[0]-b[0]);const o=[];for(const x of iv){const l=o[o.length-1];if(l&&x[0]<=l[1])l[1]=Math.max(l[1],x[1]);else o.push([x[0],x[1]])}return o}
 const dur=iv=>merge(iv).reduce((s,x)=>s+x[1]-x[0],0)/36e5;
 function sleepNight(db){
@@ -401,41 +402,42 @@ function sleepNight(db){
  return{h,win,eff:win?h/win*100:null,deep,rem,core,none:Math.max(0,h-deep-rem-core),start:new Date(start),end:new Date(end),awake:Math.max(0,win-h)}}
 function compute(db){
  const now=new Date(),today=key(now);
- const H=base(db.hrv),R=base(db.rhr),sl=sleepNight(db);
+ const H=base(db.hrv,today),R=base(db.rhr,today),sl=sleepNight(db);
+ const start42=new Date(today+'T00:00');start42.setDate(start42.getDate()-42);
+ const start7=new Date(today+'T00:00');start7.setDate(start7.getDate()-7);
+ const activityDays=Object.keys(db.kcal).filter(k=>k>=key(start42)&&k<today&&Number.isFinite(db.kcal[k])&&db.kcal[k]>=0).length;
+ const recentDays=Object.keys(db.kcal).filter(k=>k>=key(start7)&&k<today&&Number.isFinite(db.kcal[k])&&db.kcal[k]>=0).length;
+ const hrvOK=H.last===today&&H.n>=14&&H.mu>0&&H.val>0,rhrOK=R.last===today&&R.n>=14&&R.mu>0&&R.val>0,sleepOK=!!(sl&&key(sl.end)===today&&sl.h>0);
+ const activityOK=activityDays>=28&&recentDays>=5,energyToday=Number.isFinite(db.kcal[today])&&db.kcal[today]>=0;
+ const quality={hrvOK,rhrOK,sleepOK,activityOK,energyToday,activityDays,recentDays,recovery:hrvOK&&rhrOK&&sleepOK,stress:hrvOK&&rhrOK};quality.preparation=quality.recovery&&activityOK;quality.energy=quality.recovery&&activityOK&&energyToday;quality.strain=activityOK&&energyToday;
  const z=H.val!=null&&H.mu?(H.val-H.mu)/H.sd:0,zr=R.val!=null&&R.mu?(R.val-R.mu)/R.sd:0;
  const sH=clamp(50+20*z),sR=clamp(50-20*zr),need=8;
  const sS=sl?clamp(sl.h/need*100):50;
  const rec=Math.round(.5*sH+.25*sR+.25*sS);
  // load
- const ks=Object.keys(db.kcal).sort();let atl=0,ctl=0;const pmc=[];
+ const ks=Object.keys(db.kcal).filter(k=>k<today&&Number.isFinite(db.kcal[k])&&db.kcal[k]>=0).sort();let atl=0,ctl=0;const pmc=[];
  if(ks.length){const first=ks.slice(0,7).map(k=>db.kcal[k]);atl=ctl=mean(first);
-  for(let d=new Date(ks[0]+'T00:00');key(d)<=today;d.setDate(d.getDate()+1)){const k=key(d),L=db.kcal[k]??0;atl+=(L-atl)*(1-Math.exp(-1/7));ctl+=(L-ctl)*(1-Math.exp(-1/42));pmc.push({k,L,atl,ctl,tsb:ctl-atl})}}
+  for(let d=new Date(ks[0]+'T00:00');key(d)<=today;d.setDate(d.getDate()+1)){const k=key(d);if(k===today||!Number.isFinite(db.kcal[k])||db.kcal[k]<0)continue;const L=db.kcal[k];atl+=(L-atl)*(1-Math.exp(-1/7));ctl+=(L-ctl)*(1-Math.exp(-1/42));pmc.push({k,L,atl,ctl,tsb:ctl-atl})}}
  const loadT=db.kcal[today]??0,strain=ctl?21*(1-Math.exp(-loadT/(ctl*1.5))):0;
  const acwr=ctl?atl/ctl:1,tsb=ctl-atl;
  let state;
- if(acwr>1.5)state={n:'Sobrecarga',d:'Mucha carga reciente para tu costumbre: riesgo alto de lesión.',c:'var(--r)',do:'Toma días de descanso y baja la intensidad. Vuelve poco a poco.'};
- else if(acwr>1.3)state={n:'Exigente',d:'Estás cargando por encima de lo habitual.',c:'var(--o)',do:'Mantén la intensidad baja un par de días y cuida el sueño.'};
- else if(acwr>=.8)state={n:'Óptimo',d:'Tu carga reciente está en la zona saludable.',c:'var(--g)',do:'Sigue así: alterna días fuertes y suaves.'};
- else if(acwr>=.6)state={n:'Recuperando',d:'Semana más suave que tu costumbre.',c:'var(--b)',do:'Buen momento para subir la carga de forma gradual.'};
- else state={n:'Desentrenando',d:'Llevas tiempo con menos actividad de la habitual.',c:'var(--mute)',do:'Retoma con sesiones cortas y regulares.'};
- // rest hours
- let restH=0,lastHard=null;
- for(let i=pmc.length-1;i>=Math.max(0,pmc.length-4);i--){const p=pmc[i];if(ctl&&p.L>ctl*1.2){const needH=clamp(12+36*(p.L/ctl-1)+(acwr>1.3?24:0),0,96);const endT=new Date(p.k+'T21:00');const left=needH-(now-endT)/36e5;if(left>restH){restH=left;lastHard=p}}}
- restH=Math.max(0,Math.round(restH));
- const restLvl=restH>=36?3:restH>=18?2:restH>0?1:0;
+ if(acwr>1.5)state={n:'Muy por encima',d:'Energía activa reciente muy superior a tu historial.',c:'var(--r)',do:'Contrasta con tus sesiones y sensaciones; el indicador no predice lesiones.'};
+ else if(acwr>1.3)state={n:'Por encima',d:'Actividad reciente superior a tu historial.',c:'var(--o)',do:'Revisa el contexto de los entrenamientos.'};
+ else if(acwr>=.8)state={n:'Habitual',d:'Actividad reciente similar a tu historial.',c:'var(--g)',do:'Interpreta este valor junto con tus sensaciones y tu plan.'};
+ else if(acwr>=.6)state={n:'Por debajo',d:'Actividad reciente inferior a tu historial.',c:'var(--b)',do:'El valor no determina si necesitas aumentar la intensidad.'};
+ else state={n:'Muy por debajo',d:'Actividad reciente mucho menor que tu historial.',c:'var(--mute)',do:'No indica por sí solo pérdida de condición física.'};
  // energy
  const wake=sl?sl.end:null,hAw=wake?clamp((now-wake)/36e5,0,20):null;
  const drain=(hAw!=null?hAw*1.5:0)+strain*.8,en=Math.round(clamp(rec-drain));
- const stress=Math.round(clamp(45+12*clamp(zr,-3,3)-12*clamp(z,-3,3)+(acwr>1.3?10:0)));
+ const stress=Math.round(clamp(45+12*clamp(zr,-3,3)-12*clamp(z,-3,3)));
  const last=o=>{const k=Object.keys(o).sort();return k.length?o[k[k.length-1]]:null};
  let sp=last(db.spo);if(sp!=null&&sp<=1)sp*=100;const resp=last(db.resp);
  const vit=clamp(100-(sp!=null&&sp<95?(95-sp)*12:0)-Math.max(0,zr)*15);
- const sLoad=clamp(100-Math.max(0,acwr-1)*120-(restLvl*12));
- const parts=[['Recuperación',rec,.3,'var(--g)'],['Sueño',sS,.2,'var(--b)'],['Carga',sLoad,.2,'var(--p)'],['Estrés',100-stress,.1,'var(--r)'],['Signos',vit,.1,'var(--t)'],['Energía',en,.1,'var(--y)']];
- let ready=Math.round(parts.reduce((s,p)=>s+p[1]*p[2],0));
- if(restLvl===3)ready=Math.min(ready,33);
- const stepsT=db.steps[today],stepsMu=mean(Object.entries(db.steps).filter(e=>e[0]!==today).slice(-42).map(e=>e[1]));
- return{H,R,z,zr,rec,sl,sS,atl,ctl,acwr,tsb,pmc,loadT,strain,state,restH,restLvl,lastHard,en,hAw,drain,stress,sp,resp,vit,parts,ready,stepsT,stepsMu}}
+ const sLoad=clamp(100-Math.max(0,acwr-1)*120);
+ const parts=[['Recuperación',rec,.75,'var(--g)'],['Actividad relativa',sLoad,.25,'var(--p)']];
+ const ready=Math.round(parts.reduce((s,p)=>s+p[1]*p[2],0));
+  const stepsT=db.steps[today],stepsMu=mean(Object.entries(db.steps).filter(e=>e[0]!==today).slice(-42).map(e=>e[1]));
+ return{H,R,z,zr,rec,sl,sS,atl,ctl,acwr,tsb,pmc,loadT,strain,state,en,hAw,drain,stress,sp,resp,vit,parts,ready,stepsT,stepsMu,quality}}
 // ---------- ui helpers ----------
 const lvl=(p,a=67,b=34)=>p>=a?['Alta','var(--g)']:p>=b?['Media','var(--y)']:['Baja','var(--r)'];
 const stLvl=s=>s<20?['Relajada','var(--g)']:s<40?['Estrés bajo','var(--g)']:s<60?['Moderado','var(--y)']:s<80?['Estrés alto','var(--r)']:['Muy alto','var(--r)'];
@@ -450,7 +452,7 @@ function bars(id,arr,{ref,lo,color='var(--g)'}={}){
  if(ref)s+=`<line x1="0" x2="${W}" y1="${Hh-ref/mx*Hh}" y2="${Hh-ref/mx*Hh}" stroke="currentColor" stroke-dasharray="4 4" opacity=".5"/>`;
  el.innerHTML=s+'</svg>'}
 function pmcChart(p){
- const el=$('cPmc'),W=el.clientWidth||320,Hh=170,pts=p.slice(-42);if(pts.length<2){el.innerHTML='<p class="mute">Faltan días</p>';return}
+ const el=$('cPmc'),W=el.clientWidth||320,Hh=170,pts=p.slice(-42);if(pts.length<2||pts.every(p=>p.atl===0&&p.ctl===0)){el.innerHTML='<p class="mute">Faltan días</p>';return}
  const mx=Math.max(...pts.map(x=>Math.max(x.atl,x.ctl)))*1.1,mn=Math.min(0,...pts.map(x=>x.tsb))*1.1,sy=v=>Hh-(v-mn)/(mx-mn)*Hh,sx=i=>i/(pts.length-1)*(W-4)+2;
  const line=(f,c,w)=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" points="${pts.map((x,i)=>sx(i)+','+sy(f(x))).join(' ')}"/>`;
  el.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" height="${Hh}"><line x1="0" x2="${W}" y1="${sy(0)}" y2="${sy(0)}" stroke="currentColor" opacity=".2"/>${line(x=>x.tsb,'var(--g)',2)}${line(x=>x.ctl,'var(--b)',3)}${line(x=>x.atl,'var(--r)',2.5)}</svg>`}
@@ -529,24 +531,24 @@ function render(db){
  $('demoState').hidden=!db?.demo;
  $('hdate').textContent=new Date().toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});
  renderTrend(db);renderCalendar();
- if(!db||!Object.keys(db.hrv).length&&!db.sleep.length){$('nodata').style.display='block';$('dash').style.display='none';renderHubs(db,null);R=null;return}
+ if(!db||!METRICS.some(k=>Object.keys(db[k]).length)&&!db.sleep.length){$('nodata').style.display='block';$('dash').style.display='none';renderHubs(db,null);R=null;return}
  $('nodata').style.display='none';$('dash').style.display='block';
- const r=R=compute(db);renderHubs(db,r);
+ const r=R=compute(db);renderHubs(db,r);const q=r.quality;
  const now=new Date();$('hdate').textContent=now.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'short'});
  $('stamp').textContent=db.demo?'Datos de ejemplo inventados, no son tuyos.':'Datos actualizados '+new Date(db.at).toLocaleString('es',{weekday:'short',hour:'numeric',minute:'2-digit'})+' · ≈ = estimación propia'+(db.possibleExampleData?' · Atención: una versión anterior pudo mezclar datos de ejemplo con los reales.':'');
  // readiness
  const [rl,rc]=lvl(r.ready);ring('rRd',r.ready,rc);$('tRd').textContent=r.ready;$('tRdL').textContent=rl;
- kv('kRd',[['Recuperación',r.rec+' %'],['Descanso restante',r.restH+' h'],['Estado de carga',r.state.n]]);
+ kv('kRd',[['Recuperación',q.recovery?r.rec+' %':'—'],['Datos de actividad',q.activityDays+'/42 días'],['Actividad relativa',q.activityOK&&r.ctl>0?r.state.n:'—']]);
  ring('rRd2',r.ready,rc);$('tRd2').textContent=r.ready;$('tRd2L').textContent=rl;
  $('chips').innerHTML=r.parts.map(p=>`<span class="chip" style="--c:${p[3]}"><i></i>${p[0]}<em>+${Math.round(p[1]*p[2])}</em></span>`).join('');
- $('tRest').innerHTML=r.restH+'<small>h</small>';const RL=['Descansada','Recuperando','Suave','Día de descanso'],RC=['var(--g)','var(--y)','var(--o)','var(--r)'];
- $('pRest').textContent=RL[r.restLvl];$('pRest').style.setProperty('--c',RC[r.restLvl]);
- $('segRest').innerHTML=RL.map((x,i)=>`<i class="${i===r.restLvl?'on':''}" style="--c:${RC[i]}"></i>`).join('');
- $('sRest').textContent=r.lastHard?'Último día exigente: '+new Date(r.lastHard.k+'T12:00').toLocaleDateString('es',{weekday:'long'})+' ('+f0(r.lastHard.L)+' kcal activas).':'Sin días exigentes recientes.';
- const call=r.restLvl===3||r.ready<34?['Descanso completo hoy.','Haz: dormir, comer bien, hidratarte; caminar si quieres moverte. Evita: entrenar fuerte; forzar ahora alarga la bajada.']:r.ready<67?['Día de intensidad moderada.','Haz: aeróbico suave o técnica. Evita: series máximas o sesiones largas.']:['Buen día para exigirte.','Haz: tu sesión más intensa de la semana. Calienta bien y cuida el sueño de esta noche.'];
- const lim=r.parts.slice().sort((a,b)=>a[1]-b[1])[0];
- $('rdCall').innerHTML=`<div class="lab" style="font-size:17px">${call[0]}</div><p>${call[1]}</p><p class="mute"><b>Factor que más limita hoy:</b> ${lim[0].toLowerCase()} (${f0(lim[1])} de 100).</p>`;
- // energy
+ $('tRest').innerHTML=q.activityDays+'<small>/42</small>';
+ $('pRest').textContent=q.activityOK?'Cobertura suficiente':'Datos insuficientes';$('pRest').style.setProperty('--c',q.activityOK?'var(--g)':'var(--mute)');
+ $('segRest').innerHTML=Array.from({length:3},(_,i)=>'<i class="'+(q.activityDays>=(i+1)*14?'on':'')+'" style="--c:var(--acc)"></i>').join('');
+ $('sRest').textContent='Días registrados antes de hoy: '+q.recentDays+' de 7 y '+q.activityDays+' de 42. No se estiman horas de descanso.';
+ const missing=[!q.hrvOK?'VFC actual y 14 registros previos':null,!q.rhrOK?'pulso en reposo actual y 14 registros previos':null,!q.sleepOK?'sueño de hoy':null,!q.activityOK?'28 días de actividad de los últimos 42 y 5 de los últimos 7':null].filter(Boolean);
+ const call=q.preparation&&r.ctl>0?['Tu índice es '+r.ready+'/100.','Compara con tu plan y cómo te sientes; no es una autorización para entrenar.']:['Aún faltan datos para el índice.','Se necesita: '+(missing.join('; ')||'historial de actividad con valores positivos')+'.'];
+ $('rdCall').innerHTML='<div class="lab">'+esc(call[0])+'</div><p>'+esc(call[1])+'</p>';
+  // energy
  const [el,ec]=lvl(r.en,60,30);$('tEn').innerHTML=r.en+'<small>%</small>';$('pEn').textContent=el;$('pEn').style.setProperty('--c',ec);$('bEn').style.cssText=`width:${r.en}%;--c:${ec}`;
  $('tEn2').textContent=r.en+' %';$('pEn2').textContent=el;$('pEn2').style.setProperty('--c',ec);$('bEn2').style.cssText=`width:${r.en}%;--c:${ec}`;
  $('enNow').textContent='Nivel actual · '+now.toLocaleTimeString('es',{hour:'numeric',minute:'2-digit'});
@@ -555,8 +557,8 @@ function render(db){
  // recovery
  const [ql,qc]=lvl(r.rec);ring('rRec',r.rec,qc);$('tRec').textContent=r.rec;ring('rRec2',r.rec,qc);$('tRec2').textContent=r.rec;
  kv('kRec',[['VFC hoy',f0(r.H.val)+' ms'],['Tu base de VFC',f0(r.H.mu)+' ms'],['Pulso en reposo',f0(r.R.val)+' lpm'],['Tu base de reposo',f0(r.R.mu)+' lpm'],['Sueño frente a 8 h',f0(r.sS)+' %'],['Días en tu base',r.H.n]]);
- bars('cHrv',Object.entries(db.hrv).slice(-14),{ref:r.H.mu,lo:1});
- bars('cRhr',Object.entries(db.rhr).slice(-14),{ref:r.R.mu,color:'var(--r)'});
+ bars('cHrv',Object.entries(db.hrv).sort(([a],[b])=>a.localeCompare(b)).slice(-14),{ref:r.H.mu,lo:1});
+ bars('cRhr',Object.entries(db.rhr).sort(([a],[b])=>a.localeCompare(b)).slice(-14),{ref:r.R.mu,color:'var(--r)'});
  // sleep
  const s=r.sl,hm=d=>d?d.toLocaleTimeString('es',{hour:'numeric',minute:'2-digit'}):'–';
  ring('rSl',s?s.h/8*100:0,'var(--b)');$('tSl').textContent=s?f1(s.h):'–';ring('rSl2',s?s.h/8*100:0,'var(--b)');$('tSl2').textContent=s?f1(s.h):'–';
@@ -571,7 +573,7 @@ function render(db){
  // stress
  const [sl2,sc]=stLvl(r.stress);$('tSt').textContent=r.stress;$('tSt').style.color=sc;$('lSt').textContent=sl2;$('lSt').style.color=sc;
  ring('rSt2',r.stress,sc);$('tSt2').textContent=r.stress;$('lSt2').textContent=sl2;
- kv('kSt',[['VFC frente a tu base',(r.z>=0?'+':'')+f1(r.z)+' σ'],['Reposo frente a tu base',(r.zr>=0?'+':'')+f1(r.zr)+' σ'],['Carga reciente',r.acwr>1.3?'alta (+10)':'normal']]);
+ kv('kSt',[['VFC frente a tu base',(r.z>=0?'+':'')+f1(r.z)+' σ'],['Reposo frente a tu base',(r.zr>=0?'+':'')+f1(r.zr)+' σ'],['Interpretación','VFC y reposo frente a tu base']]);
  $('stLeg').innerHTML=[['0–20','Relajada','var(--g)'],['20–40','Estrés bajo','var(--g)'],['40–60','Moderado','var(--y)'],['60–80','Estrés alto','var(--r)'],['80–100','Muy alto','var(--r)']].map(x=>`<div style="--c:${x[2]}"><b style="color:${x[2]}">${x[0]}</b><i></i><span>${x[1]}</span></div>`).join('');
  // load
  $('tLd').textContent=r.state.n;$('tLd').style.color=r.state.c;$('sLd').textContent=r.state.d;
@@ -582,18 +584,28 @@ function render(db){
  $('tTsb').textContent=sgn(r.tsb);$('tTsb').style.color=r.tsb<-.25*r.ctl?'var(--r)':r.tsb<0?'var(--o)':'var(--g)';
  $('ldDo').innerHTML='<b>Qué hacer:</b> '+r.state.do;
  pmcChart(r.pmc);
- $('ldLeg').innerHTML=[['Desentrenando','aguda < 0,6 × crónica'],['Recuperando','0,6–0,8'],['Óptimo','0,8–1,3'],['Exigente','1,3–1,5'],['Sobrecarga','> 1,5']].map(x=>`<div><b>${x[0]}</b><span class="mute">${x[1]}</span></div>`).join('');
+ $('ldLeg').innerHTML=[['Muy por debajo','< 0,6'],['Por debajo','0,6–0,8'],['Habitual','0,8–1,3'],['Por encima','1,3–1,5'],['Muy por encima','> 1,5']].map(x=>`<div><b>${x[0]}</b><span class="mute">${x[1]}</span></div>`).join('');
  // vitals
  const vit=[['VFC',f0(r.H.val)+' ms'],['Pulso en reposo',f0(r.R.val)+' lpm'],['Oxígeno en sangre',r.sp!=null?f0(r.sp)+' %':'–'],['Respiración',r.resp!=null?f1(r.resp)+' rpm':'–']];
  kv('kVit0',vit);kv('kVit',vit.concat([['Pasos hoy',f0(r.stepsT)]]));
  // coach
- const head=`<b>Esfuerzo ${f1(r.strain)} en un día de recuperación ${r.rec} %.</b> `+(r.ready<34?'La preparación para entrenar está baja, así que hoy toca ir suave.':r.ready<67?'La preparación es media: entrena con moderación.':'Estás lista para un día exigente.');
- const rhrN=r.R.val!=null&&r.R.mu&&r.R.val-r.R.mu>=4?` Tu pulso en reposo está ${f0(r.R.val-r.R.mu)} lpm sobre lo habitual; suele normalizarse en uno o dos días.`:'';
- const helps=[];if(r.sl&&r.sl.h<7)helps.push('acuéstate más temprano esta noche (necesitas unas '+f1(needT)+' h)');if(r.strain>10)helps.push('come pronto: carbohidratos para reponer y 25–40 g de proteína para reparar');if(rhrN)helps.push('bebe algo más de agua de lo usual');if(r.stress>60)helps.push('10 minutos de respiración lenta o una caminata tranquila bajan el estrés');if(!helps.length)helps.push('mantén tu rutina de sueño y comidas');
- const next=r.z<-.5?`La VFC suele recuperarse en uno a tres días; volver cerca de ${f0(r.H.mu)} ms es tu luz verde.`:r.acwr>1.3?'Baja la carga un par de días para volver a la zona verde.':'Si mantienes el sueño, mañana deberías seguir en buena forma.';
- const long=`<p>${head}${rhrN}</p><p><b>Hoy:</b> ${call[1]}</p><p><b>Qué ayuda:</b> ${helps.join('; ')}.</p><p><b>Próximo:</b> ${next}</p>`;
- $('coachLong').innerHTML=long;$('coachShort').innerHTML=`<p style="margin:0">${head}${rhrN}</p>`;
- $('diag').textContent=(db.diag||'')+`\nDías guardados · VFC ${Object.keys(db.hrv).length} · reposo ${Object.keys(db.rhr).length} · energía ${Object.keys(db.kcal).length} · pasos ${Object.keys(db.steps).length} · SpO2 ${Object.keys(db.spo).length} · resp ${Object.keys(db.resp).length} · tramos de sueño ${db.sleep.length}`;
+ const head=q.preparation&&r.ctl>0?'<b>Preparación estimada '+r.ready+'/100.</b> '+esc(call[1]):'<b>Datos insuficientes para calcular preparación.</b> '+esc(call[1]);
+ $('coachLong').innerHTML='<p>'+head+'</p><p>Usa el historial como contexto, junto con tus sensaciones y el plan de entrenamiento.</p>';
+ $('coachShort').innerHTML='<p style="margin:0">'+head+'</p>';
+ // Missing and stale data never masquerade as a current measurement or score.
+ function unavailable(ids,rings=[]){for(const id of ids)$(id).textContent='—';for(const id of rings)ring(id,0,'var(--mute)')}
+ if(!q.preparation||r.ctl<=0){unavailable(['tRd','tRd2'],['rRd','rRd2']);$('tRdL').textContent=$('tRd2L').textContent='Sin datos';$('chips').innerHTML=''}
+ if(!q.recovery){unavailable(['tRec','tRec2'],['rRec','rRec2'])}
+ if(!q.energy||r.ctl<=0){unavailable(['tEn','tEn2','enUp','enDown']);$('bEn').style.width=$('bEn2').style.width='0%';$('pEn').textContent=$('pEn2').textContent='Sin datos';$('pEn').style.setProperty('--c','var(--mute)');$('pEn2').style.setProperty('--c','var(--mute)');$('enCoach').textContent='No hay datos suficientes para estimar la energía.'}
+ else $('enCoach').textContent='Índice de energía aproximado, no una medición fisiológica. Contrástalo con tus sensaciones.';
+ if(!q.strain||r.ctl<=0){unavailable(['tStr','tStr2','hubStrain'],['rStr','rStr2'])}
+ if(!q.stress){unavailable(['tSt','tSt2'],['rSt2']);$('tSt').style.color=$('lSt').style.color='var(--mute)';$('lSt').textContent=$('lSt2').textContent='Sin datos';$('kSt').innerHTML='<div>Se requieren registros actuales y una base personal de VFC y pulso.</div>'}
+ if(!q.activityOK||r.ctl<=0){unavailable(['tLd','tLd2','tTsb','hubLoad']);$('sLd').textContent=$('sLd2').textContent='Historial insuficiente para comparar.';$('kLd').innerHTML='';$('trA').innerHTML=$('trC').innerHTML='';$('ldDo').textContent=''}
+ if(!q.sleepOK){unavailable(['tSl','tSl2'],['rSl','rSl2']);$('kSl').innerHTML='<div>No hay sueño registrado para hoy. Consulta tu última noche en Salud.</div>';$('stages').innerHTML=''}
+ kv('kRec',[['Última VFC ('+(r.H.last||'sin fecha')+')',f0(r.H.val)+' ms'],['Base VFC ('+r.H.n+' registros)',f0(r.H.mu)+' ms'],['Último reposo ('+(r.R.last||'sin fecha')+')',f0(r.R.val)+' lpm'],['Base reposo ('+r.R.n+' registros)',f0(r.R.mu)+' lpm']]);
+ kv('kNeed',[['Referencia orientativa','8 h'],['Sueño de hoy',q.sleepOK?f1(r.sl.h)+' h':'—']]);
+ kv('kStr',[['Energía activa hoy',q.energyToday?f0(r.loadT)+' kcal':'—'],['Media estimada histórica',q.activityOK&&r.ctl>0?f0(r.ctl)+' kcal':'—'],['Pasos hoy',f0(r.stepsT)],['Media de pasos',f0(r.stepsMu)]]);
+  $('diag').textContent=(db.diag||'')+`\nDías guardados · VFC ${Object.keys(db.hrv).length} · reposo ${Object.keys(db.rhr).length} · energía ${Object.keys(db.kcal).length} · pasos ${Object.keys(db.steps).length} · SpO2 ${Object.keys(db.spo).length} · resp ${Object.keys(db.resp).length} · tramos de sueño ${db.sleep.length}`;
 }
 // ---------- nav ----------
 let cur='resumen';
@@ -604,7 +616,7 @@ function go(v,push=true){if(!TITLES[v])v='resumen';if(!TABS.includes(v)&&v!=='ca
  if(push&&location.hash!=='#'+v)history.pushState(null,'','#'+v);try{scrollTo(0,0)}catch(e){}render(DB)}
 document.querySelectorAll('.card.tap').forEach(e=>{e.tabIndex=0;e.setAttribute('role','button');e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go(e.dataset.go)}})});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go);const r=e.target.closest('[data-range]');if(r){trendDays=Number(r.dataset.range);document.querySelectorAll('[data-range]').forEach(b=>{b.classList.toggle('on',b===r);b.setAttribute('aria-pressed',String(b===r))});renderTrend(DB)}const theme=e.target.closest('[data-theme-choice]');if(theme)applyTheme(theme.dataset.themeChoice)});
-function applyTheme(theme){if(!['auto','light','dark'].includes(theme))theme='auto';if(theme==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme;try{localStorage.setItem('pulso_theme',theme)}catch(e){}document.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===theme)))}
+function applyTheme(theme){if(!['auto','light','dark'].includes(theme))theme='auto';if(theme==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme;try{const dark=theme==='dark'||theme==='auto'&&globalThis.matchMedia?.('(prefers-color-scheme: dark)').matches;document.querySelector?.('meta[name="theme-color"]')?.setAttribute('content',dark?'#21141e':'#fbf1f5')}catch(e){}try{localStorage.setItem('pulso_theme',theme)}catch(e){}document.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===theme)))}
 $('trendMetric').addEventListener('change',()=>renderTrend(DB));
 $('exitDemo').addEventListener('click',()=>{DB=load();render(DB);go('resumen')});
 try{applyTheme(localStorage.getItem('pulso_theme')||'auto')}catch(e){applyTheme('auto')}
@@ -650,4 +662,3 @@ render(DB);go(location.hash.slice(1)||'resumen',false);
 }
 </script>
 </body></html>
-
