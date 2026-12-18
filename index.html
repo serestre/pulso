@@ -178,14 +178,40 @@ select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(-
 .calendar-link{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);border:1px solid var(--line)}
 .calendar-link b{display:block;font-size:18px;letter-spacing:-.025em}
 .calendar-link .link-arrow{font-size:26px;color:var(--acc)}
+
+.cycle-link{background:var(--soft);border-color:var(--line)}
+.cycle-link .hub-value{font-size:24px}
+.cycle-grid .cal-day.bleeding{background:light-dark(#f1b8cf,#83435f);color:var(--ink)}
+.cycle-grid .cal-day.spotting{background:light-dark(#f7dce9,#603b52)}
+.cycle-grid .cal-day.selected{background:var(--acc);color:light-dark(white,#442035)}
+.cycle-key{display:flex;flex-wrap:wrap;gap:12px;color:var(--mute);font-size:12px;margin-top:12px}
+.cycle-key span{display:flex;align-items:center;gap:6px}
+.cycle-key i{width:10px;height:10px;border-radius:4px;display:inline-block;background:var(--soft);border:1px solid var(--line)}
+.cycle-key .period{background:light-dark(#f1b8cf,#83435f)}.cycle-key .spot{background:light-dark(#f7dce9,#603b52)}
+.cycle-key .marked{border:2px solid var(--acc)}
+.cycle-record{padding:8px 0;overflow-wrap:anywhere}
+.cycle-record b{font-size:17px}
+.cycle-checks{display:flex;flex-wrap:wrap;gap:7px}
+.cycle-checks label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:7px 9px;color:var(--ink)}
+.cycle-checks input,.cycle-start input{accent-color:var(--acc);width:16px;height:16px}
+.cycle-start{display:flex!important;align-items:center;gap:8px}
+.cycle-compare{border-collapse:collapse;width:100%;font-size:12px;table-layout:fixed}
+.cycle-compare th,.cycle-compare td{padding:11px 3px;text-align:center;border-bottom:1px solid var(--line)}
+.cycle-compare th:first-child,.cycle-compare td:first-child{text-align:left;width:28%}
+.cycle-compare th{color:var(--mute);font-size:11px}
+.cycle-compare td b{display:block;font-size:16px;letter-spacing:-.02em}
+.cycle-compare td span{display:block;color:var(--mute);font-size:10px}
+.cycle-context{background:var(--soft)}
+.cycle-context .ch{color:var(--acc)}
 </style></head><body>
 <header><div style="flex:1"><div class="brand"><i></i>Pulso</div><h1 id="htitle">Hoy</h1><span class="date" id="hdate">Hoy</span></div><button class="ib" id="back" aria-label="Volver" style="display:none">‹</button><button class="ib" id="upd" aria-label="Actualizar datos">↻</button></header>
-<main><div id="demoState" hidden>Modo de ejemplo · datos simulados, no son tuyos. <button id="exitDemo" class="btn alt" style="min-height:30px;margin-top:6px;padding:0 10px;font-size:13px">Volver a mis datos</button></div>
+<main><div id="demoState" hidden>Modo de ejemplo · mediciones de salud simuladas. Tus sesiones y tu ciclo registrados siguen siendo reales. <button id="exitDemo" class="btn alt" style="min-height:30px;margin-top:6px;padding:0 10px;font-size:13px">Volver a mis datos</button></div>
 
 <section class="view on" id="v-resumen">
  <div class="card empty" id="nodata"><div class="big" style="font-size:28px">Sin datos todavía</div><p class="mute">Corre tu Atajo «Mi salud» y luego toca ↻ arriba para pegar los datos. O mira un ejemplo.</p><div class="stack"><button class="btn" data-go="datos">Importar datos</button><button class="btn alt" id="demo">Ver ejemplo</button></div></div>
  <div id="dash" style="display:none">
   <div class="card hero tap" data-go="preparacion"><div class="ch">Preparación para entrenar ≈</div><div class="row"><div class="ring" id="rRd" style="--s:104px"><div><b id="tRd">–</b><span id="tRdL"></span></div></div><div class="kv" id="kRd"></div></div></div>
+  <div class="card cycle-context tap" data-go="ciclo" id="dailyCycle" hidden><div class="ch">Contexto de tu ciclo</div><div id="cycleToday"></div><p class="mute" id="cycleTodayHint"></p></div>
   <div class="card energy-card tap" data-go="energia"><div class="ch">⚡ Energía ≈</div><div class="row" style="justify-content:space-between"><div class="big" id="tEn">–<small>%</small></div><span class="pill" id="pEn"></span></div><div class="bat"><i id="bEn"></i></div></div>
   <h2 class="section-heading">Tu recuperación y actividad</h2>
   <div class="g2 summary-grid">
@@ -232,6 +258,7 @@ select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(-
  <p class="mute">Registro manual independiente de Apple Health. No se suma a las calorías activas ni modifica el índice de carga.</p>
 </section>
 <section class="view" id="v-salud">
+ <div class="card cycle-link tap" data-go="ciclo"><div class="ch">Ciclo menstrual</div><b class="hub-value" id="cycleHubTitle">Registrar mi ciclo</b><span class="mute" id="cycleHubDetail">Menstruación, síntomas y relación con tus indicadores</span></div>
  <div class="hub-grid">
   <div class="card tap" data-go="recuperacion"><div class="ch">VFC</div><b class="hub-value" id="hubHrv">—</b><span class="mute">Último registro · ms</span></div>
   <div class="card tap" data-go="signos"><div class="ch">Pulso en reposo</div><b class="hub-value" id="hubRhr">—</b><span class="mute">Último registro · lpm</span></div>
@@ -239,6 +266,26 @@ select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(-
   <div class="card tap" data-go="signos"><div class="ch">SpO₂</div><b class="hub-value" id="hubSpo">—</b><span class="mute">Último registro · %</span></div>
  </div>
  <div class="card menu-list"><button class="menu-row" data-go="recuperacion"><div>Recuperación<span>VFC y pulso respecto a tu base</span></div><strong>›</strong></button><button class="menu-row" data-go="energia"><div>Energía<span>Estimación según descanso y esfuerzo</span></div><strong>›</strong></button><button class="menu-row" data-go="estres"><div>Estrés<span>Estimación basada en tus mediciones</span></div><strong>›</strong></button><button class="menu-row" data-go="signos"><div>Signos vitales<span>Respiración y oxígeno en sangre</span></div><strong>›</strong></button></div>
+</section>
+<section class="view" id="v-ciclo">
+ <div class="card"><div class="ch">Tu ciclo</div><b class="hub-value" id="cycleTitle">Sin registros</b><p class="mute" id="cycleLength"></p><p class="mute">El inicio registrado permite contextualizar tus métricas. No identifica ovulación ni confirma fases hormonales.</p></div>
+ <div class="card">
+ <div class="calendar-head"><button class="ib" id="cyclePrev" aria-label="Mes anterior del ciclo">‹</button><h2 id="cycleMonth"></h2><button class="ib" id="cycleNext" aria-label="Mes siguiente del ciclo">›</button></div>
+ <div class="cal-week" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div id="cycleGrid" class="cal-grid cycle-grid" aria-label="Calendario del ciclo"></div>
+ <div class="cycle-key"><span><i class="period"></i>Menstruación</span><span><i class="spot"></i>Manchado</span><span><i class="marked"></i>Inicio registrado</span></div>
+ </div>
+ <div class="card"><div class="calendar-head"><h2 id="cycleSelectedDate"></h2><button class="btn" id="editCycleDay" style="width:auto;font-size:13px;min-height:42px;padding:0 12px">Registrar</button></div><div id="cycleRecord" class="cycle-record"></div><p id="cycleMsg" class="mute" role="status"></p></div>
+ <div class="card" id="cycleEditor" hidden><div class="ch">Registro diario</div><form id="cycleForm"><div class="form-grid">
+ <label>Fecha<input type="date" id="cycleDate" required></label>
+ <label>Sangrado<select id="cycleFlow"><option value="unknown">Sin registrar</option><option value="none">Sin sangrado</option><option value="light">Ligero</option><option value="medium">Moderado</option><option value="heavy">Abundante</option><option value="spotting">Manchado</option></select></label>
+ <label class="full cycle-start"><input type="checkbox" id="cycleStart"> Primer día de menstruación</label>
+ <label>Energía percibida (1–5)<select id="cycleEnergy"><option value="">Sin registrar</option><option value="1">1 · Muy baja</option><option value="2">2 · Baja</option><option value="3">3 · Media</option><option value="4">4 · Alta</option><option value="5">5 · Muy alta</option></select></label>
+ <label>Recuperación percibida (1–5)<select id="cycleRecovery"><option value="">Sin registrar</option><option value="1">1 · Muy baja</option><option value="2">2 · Baja</option><option value="3">3 · Media</option><option value="4">4 · Alta</option><option value="5">5 · Muy alta</option></select></label>
+ <div class="full"><div class="ch">Síntomas (opcional)</div><div class="cycle-checks" id="cycleSymptoms"></div></div>
+ <label class="full">Notas<textarea id="cycleNotes" maxlength="500" placeholder="Sensaciones, molestias u observaciones"></textarea></label>
+ </div><div class="stack"><button type="submit" class="btn">Guardar registro</button><button class="btn alt" type="button" id="cancelCycle">Cancelar</button><button class="btn alt" type="button" id="deleteCycle">Eliminar registro</button></div><p class="mute" role="status" id="cycleFormMsg"></p></form></div>
+ <div class="card"><div class="ch">Cómo cambia tu cuerpo</div><p class="mute">Promedios de los últimos 180 días. Solo se utilizan fechas con contexto conocido y mediciones disponibles.</p><div id="cycleComparison"></div><p class="mute" id="cycleCompareNote"></p></div>
+ <p class="mute">Comparación retrospectiva y descriptiva. Las diferencias pueden deberse al ciclo, al sueño, a la carga de entrenamiento u otros factores. No modifica tus puntuaciones automáticamente ni predice fertilidad.</p>
 </section>
 <section class="view" id="v-tendencias">
  <div class="card">
@@ -261,12 +308,14 @@ select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(-
  <div class="card"><div class="mute" id="enNow"></div><div class="row"><div class="big" id="tEn2" style="font-size:56px">–</div><span class="pill" id="pEn2"></span></div><div class="bat" style="height:56px"><i id="bEn2"></i></div></div>
  <div class="g2"><div class="card"><div class="mute">Valor inicial estimado</div><div class="big" style="font-size:30px;color:var(--g)" id="enUp">–</div></div><div class="card"><div class="mute">Reducción estimada</div><div class="big" style="font-size:30px;color:var(--r)" id="enDown">–</div></div></div>
  <div class="card coach" style="margin-top:12px"><div class="ch">✦ Coach</div><p id="enCoach"></p></div>
+ <div class="card cycle-context tap" data-go="ciclo" id="energyCycleContext" hidden><div class="ch">Energía y ciclo menstrual</div><p id="energyCycleText"></p><p class="mute">Energía percibida registrada en el diario (1–5), no el índice estimado de Pulso.</p></div>
  <div class="card"><div class="ch">Cómo se calcula</div><p class="mute">Parte del índice estimado de recuperación. Baja unos 1,5 puntos por hora despierta y más con el esfuerzo del día. Es una estimación propia, no una medición.</p></div>
 </section>
 
 <section class="view" id="v-recuperacion">
  <div class="card"><div class="ring" id="rRec2" style="--s:200px;--w:18px;margin:6px auto"><div><b id="tRec2">–</b><span>% recuperación</span></div></div></div>
  <div class="card"><div class="kv" id="kRec"></div></div>
+ <div class="card cycle-context tap" data-go="ciclo" id="recoveryCycleContext" hidden><div class="ch">Recuperación y ciclo menstrual</div><p id="recoveryCycleText"></p><p class="mute">Comparación de tu índice histórico con el contexto registrado; no confirma una causa.</p></div>
  <div class="card"><div class="ch">VFC de las últimas 2 semanas</div><div id="cHrv"></div><p class="mute">La línea es tu base de 6 semanas. Barras en naranja: por debajo de tu base.</p></div>
  <div class="card"><div class="ch">Pulso en reposo, 2 semanas</div><div id="cRhr"></div></div>
 </section>
@@ -322,7 +371,7 @@ select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(-
 <script>
 {
 const $=i=>document.getElementById(i);
-const TITLES={resumen:'Hoy',entreno:'Entrenamiento',calendario:'Calendario',salud:'Salud',tendencias:'Tendencias',coach:'Coach',preparacion:'Preparación',energia:'Energía',recuperacion:'Recuperación',sueno:'Sueño',esfuerzo:'Esfuerzo',estres:'Estrés',carga:'Carga',signos:'Signos vitales',datos:'Perfil'};
+const TITLES={resumen:'Hoy',entreno:'Entrenamiento',calendario:'Calendario',salud:'Salud',ciclo:'Ciclo menstrual',tendencias:'Tendencias',coach:'Coach',preparacion:'Preparación',energia:'Energía',recuperacion:'Recuperación',sueno:'Sueño',esfuerzo:'Esfuerzo',estres:'Estrés',carga:'Carga',signos:'Signos vitales',datos:'Perfil'};
 const TABS=['resumen','entreno','salud','tendencias','datos'];
 // ---------- parse ----------
 const MES={jan:0,ene:0,feb:1,mar:2,apr:3,abr:3,may:4,jun:5,jul:6,aug:7,ago:7,sep:8,set:8,oct:9,nov:10,dec:11,dic:11};
@@ -344,6 +393,14 @@ function load(){try{const db=JSON.parse(localStorage.getItem(SK))||null;if(db?.d
 function save(db){try{const raw=localStorage.getItem(SK);if(raw!==null)JSON.parse(raw);localStorage.setItem(SK,JSON.stringify(db));return true}catch(e){return false}}
 const METRICS=['hrv','rhr','kcal','steps','spo','resp'];
 const SPORTS=['Running','Ciclismo','Natación','Triatlón','Fuerza','Yoga','Pilates','Otra'];
+const CYCLE_FLOWS=['unknown','none','light','medium','heavy','spotting'];
+const CYCLE_SYMPTOMS=['Cólicos','Dolor de cabeza','Hinchazón','Fatiga','Cambios de ánimo','Sensibilidad mamaria','Acné','Náuseas'];
+const isPeriodFlow=f=>['light','medium','heavy'].includes(f);
+function validCycleDay(x){
+ const score=v=>v==null||Number.isInteger(v)&&v>=1&&v<=5;
+ return !!(x&&dateKeyValid(x.date)&&CYCLE_FLOWS.includes(x.flow)&&typeof x.start==='boolean'&&(!x.start||isPeriodFlow(x.flow))&&score(x.energy)&&score(x.recovery)&&Array.isArray(x.symptoms)&&x.symptoms.every(v=>CYCLE_SYMPTOMS.includes(v))&&typeof x.notes==='string'&&x.notes.length<=500);
+}
+function mergeCycleDays(current,incoming){const m=new Map();for(const x of [...(incoming||[]),...(current||[])])m.set(x.date,x);return [...m.values()].sort((a,b)=>a.date.localeCompare(b.date));}
 const emptyDB=()=>({hrv:{},rhr:{},kcal:{},steps:{},spo:{},resp:{},sleep:[],at:null});
 const dateKeyValid=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!!pDate(d);
 function validWorkout(w){
@@ -357,13 +414,13 @@ function mergeWorkouts(current,incoming){
 }
 function validBackup(db){
  if(!db||typeof db!=='object'||db.demo||!Array.isArray(db.sleep)||!METRICS.every(k=>db[k]&&typeof db[k]==='object'&&!Array.isArray(db[k])))return false;
- return (db.workouts===undefined||Array.isArray(db.workouts)&&db.workouts.every(validWorkout))&&METRICS.every(k=>Object.entries(db[k]).every(([d,v])=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(v)))&&db.sleep.every(x=>Array.isArray(x)&&x.length===3&&Number.isFinite(x[0])&&Number.isFinite(x[1])&&x[1]>x[0]&&typeof x[2]==='string');
+ return (db.cycle===undefined||Array.isArray(db.cycle)&&db.cycle.every(validCycleDay))&&(db.workouts===undefined||Array.isArray(db.workouts)&&db.workouts.every(validWorkout))&&METRICS.every(k=>Object.entries(db[k]).every(([d,v])=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(v)))&&db.sleep.every(x=>Array.isArray(x)&&x.length===3&&Number.isFinite(x[0])&&Number.isFinite(x[1])&&x[1]>x[0]&&typeof x[2]==='string');
 }
 function mergeBackup(current, incoming){
  const result={hrv:{},rhr:{},kcal:{},steps:{},spo:{},resp:{},sleep:[],at:Date.now()};
  for(const k of METRICS)result[k]={...(incoming[k]||{}),...(current?.[k]||{})};
  const intervals=new Map();for(const x of [...incoming.sleep,...(current?.sleep||[])])intervals.set(x[0]+':'+x[1],x);
- result.sleep=[...intervals.values()].sort((a,b)=>a[0]-b[0]);result.workouts=mergeWorkouts(current?.workouts,incoming.workouts);if(current?.possibleExampleData||incoming.possibleExampleData)result.possibleExampleData=true;return result;
+ result.sleep=[...intervals.values()].sort((a,b)=>a[0]-b[0]);result.workouts=mergeWorkouts(current?.workouts,incoming.workouts);result.cycle=mergeCycleDays(current?.cycle,incoming.cycle);if(current?.possibleExampleData||incoming.possibleExampleData)result.possibleExampleData=true;return result;
 }
 function meaningful(txt){
  if(typeof txt!=='string')return false;
@@ -524,13 +581,92 @@ $('workoutForm').addEventListener('submit',e=>{e.preventDefault();
  if(!writeWorkouts(mergeWorkouts([w],workouts()))){$('workoutMsg').textContent='No se pudo guardar. Los registros anteriores se conservan.';return}
  selectedDay=w.date;calendarMonth=w.date.slice(0,7);closeWorkout();renderCalendar();$('workoutMsg').textContent='Sesión guardada.';
 });
+// ---------- cycle diary and retrospective comparisons ----------
+let cycleDay=key(new Date()),cycleMonthKey=cycleDay.slice(0,7),cycleEditing=null;
+const cycleRows=()=>{const rows=load()?.cycle;return Array.isArray(rows)?rows.filter(validCycleDay):[]};
+const cycleNames={unknown:'Sangrado no registrado',none:'Sin sangrado',light:'Sangrado ligero',medium:'Sangrado moderado',heavy:'Sangrado abundante',spotting:'Manchado'};
+const dayGap=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/86400000);
+const cycleStarts=rows=>[...new Set(rows.filter(x=>x.start).map(x=>x.date))].sort();
+function cycleGroup(day,rows,starts){
+ const log=rows.find(x=>x.date===day);if(log&&isPeriodFlow(log.flow))return 0;
+ const next=starts.find(x=>x>day),prev=starts.filter(x=>x<=day).at(-1);
+ if(next&&prev&&dayGap(day,next)>=1&&dayGap(day,next)<=7&&dayGap(prev,next)>7)return 1;
+ if(log?.flow==='none')return 2;
+ return -1;
+}
+function sleepForDate(db,date){
+ const records=(db.sleep||[]).filter(x=>key(new Date(x[1]))===date&&x[1]>x[0]);if(!records.length)return null;
+ const end=Math.max(...records.map(x=>x[1])),cut=new Date(end);cut.setHours(0,0,0,0);cut.setHours(-12);
+ const night=db.sleep.filter(x=>x[0]>+cut&&x[1]<=end);
+ return night.length?sleepNight({sleep:night})?.h??null:null;
+}
+function recoveryForDate(db,date,hours){
+ const H=base(db.hrv,date),R=base(db.rhr,date);
+ if(H.last!==date||R.last!==date||H.n<14||R.n<14||!H.mu||!R.mu||!H.val||!R.val||hours==null||hours<=0)return null;
+ const h=clamp(50+20*(H.val-H.mu)/H.sd),r=clamp(50-20*(R.val-R.mu)/R.sd),s=clamp(hours/8*100);
+ return Math.round(.5*h+.25*r+.25*s);
+}
+function cycleStats(db,rows,today=key(new Date())){
+ const metrics=[['VFC','ms'],['Pulso reposo','lpm'],['Sueño','h'],['Recuperación ≈','/100'],['Energía percibida','/5'],['Recuperación percibida','/5']];
+ const bins=metrics.map(()=>[[],[],[]]),starts=cycleStarts(rows),cut=new Date(today+'T12:00');cut.setDate(cut.getDate()-179);
+ const rowMap=new Map(rows.map(x=>[x.date,x]));
+ const dates=new Set([...Object.keys(db.hrv||{}),...Object.keys(db.rhr||{}),...(db.sleep||[]).map(x=>key(new Date(x[1]))),...rows.map(x=>x.date)]);
+ for(const day of dates){if(day<key(cut)||day>today)continue;const group=cycleGroup(day,rows,starts);if(group<0)continue;const r=rowMap.get(day),h=sleepForDate(db,day);const v=[db.hrv?.[day],db.rhr?.[day],h,recoveryForDate(db,day,h),r?.energy,r?.recovery];for(let i=0;i<v.length;i++)if(Number.isFinite(v[i]))bins[i][group].push(v[i])}
+ return metrics.map(([label,unit],i)=>({label,unit,groups:bins[i].map(v=>({n:v.length,mean:v.length>=3?mean(v):null}))}));
+}
+function renderCycle(){
+ const rows=cycleRows(),today=key(new Date()),starts=cycleStarts(rows).filter(x=>x<=today),last=starts.at(-1),logged=rows.find(x=>x.date===today),real=load()||emptyDB();
+ const title=last?'Día '+(dayGap(last,today)+1)+' desde el último inicio':'Sin inicio registrado';
+ $('cycleTitle').textContent=title;$('cycleHubTitle').textContent=last?'Día '+(dayGap(last,today)+1)+' del registro':'Registrar mi ciclo';
+ $('cycleHubDetail').textContent=logged?cycleNames[logged.flow]:'Menstruación, síntomas y relación con tus indicadores';
+ const lengths=starts.slice(1).map((d,i)=>dayGap(starts[i],d));
+ $('cycleLength').textContent=lengths.length?'Intervalos registrados: '+lengths.slice(-3).join(' · ')+' días. Promedio '+f1(mean(lengths))+' días.':'Registra al menos dos inicios para conocer la duración entre períodos.';
+ const date=new Date(cycleMonthKey+'-01T12:00'),y=date.getFullYear(),m=date.getMonth(),days=new Date(y,m+1,0).getDate(),offset=(date.getDay()+6)%7;
+ $('cycleMonth').textContent=date.toLocaleDateString('es',{month:'long',year:'numeric'});let html='<div class="cal-blank"></div>'.repeat(offset);
+ for(let i=1;i<=days;i++){const k=key(new Date(y,m,i)),r=rows.find(v=>v.date===k),cls='cal-day'+(k===cycleDay?' selected':'')+(k===today||r?.start?' today':'')+(r&&isPeriodFlow(r.flow)?' bleeding':r?.flow==='spotting'?' spotting':'');html+='<button class="'+cls+'" data-cycle-day="'+k+'" aria-pressed="'+(k===cycleDay)+'" aria-label="'+esc(dayText(k)+(r?', '+cycleNames[r.flow]:'')+(r?.start?', inicio registrado':''))+'">'+i+'<small>'+(r&&r.flow!=='unknown'?'<i></i>':'')+'</small></button>'}
+ $('cycleGrid').innerHTML=html;$('cycleSelectedDate').textContent=dayText(cycleDay);
+ const r=rows.find(x=>x.date===cycleDay);$('editCycleDay').textContent=r?'Editar':'Registrar';$('editCycleDay').disabled=cycleDay>today;
+ $('cycleRecord').innerHTML=r?'<b>'+esc(cycleNames[r.flow])+'</b>'+(r.start?'<div class="mute">Inicio de menstruación registrado</div>':'')+'<div class="mute">Energía: '+(r.energy??'—')+(r.energy!=null?'/5':'')+' · Recuperación: '+(r.recovery??'—')+(r.recovery!=null?'/5':'')+'</div>'+(r.symptoms.length?'<p class="mute">'+esc(r.symptoms.join(' · '))+'</p>':'')+(r.notes?'<p class="mute">'+esc(r.notes)+'</p>':''):'<p class="mute">'+(cycleDay>today?'No se registran síntomas futuros.':'Sin registro para este día.')+'</p>';
+ const stats=cycleStats(real,rows,today);
+ $('cycleComparison').innerHTML='<table class="cycle-compare"><thead><tr><th>Indicador</th><th>Menstruación</th><th>7 días antes*</th><th>Otros días registrados</th></tr></thead><tbody>'+stats.map(x=>'<tr><td>'+esc(x.label)+'<span style="display:block;color:var(--mute)">'+esc(x.unit)+'</span></td>'+x.groups.map(g=>'<td><b>'+f1(g.mean)+'</b><span>'+g.n+' días</span></td>').join('')+'</tr>').join('')+'</tbody></table>';
+ $('cycleCompareNote').textContent='*Ventana de 7 días antes de un inicio registrado posteriormente, entre dos inicios conocidos. No confirma una fase hormonal. Se necesitan 3 mediciones por grupo para mostrar un promedio; los resultados son preliminares.';
+ $('dailyCycle').hidden=!last&&!logged;$('cycleToday').textContent=logged&&isPeriodFlow(logged.flow)?'Menstruación registrada hoy.':logged?.flow==='spotting'?'Manchado registrado hoy.':last?title:'Registro del ciclo disponible.';
+ const comparison=stats.find(x=>x.label==='Recuperación ≈'),period=comparison.groups[0],other=comparison.groups[2],energy=stats.find(x=>x.label==='Energía percibida'),ep=energy.groups[0],eo=energy.groups[2];
+ $('energyCycleContext').hidden=$('recoveryCycleContext').hidden=!last&&!logged;
+ $('energyCycleText').textContent=ep.mean!=null&&eo.mean!=null?'Energía percibida: '+f1(ep.mean)+'/5 durante menstruación y '+f1(eo.mean)+'/5 en otros días registrados.':'Registra cómo te sientes para comparar tu energía en distintos momentos del ciclo.';
+ $('recoveryCycleText').textContent=period.mean!=null&&other.mean!=null?'Recuperación estimada: '+f1(period.mean)+'/100 durante menstruación y '+f1(other.mean)+'/100 en otros días registrados.':'Aún no hay suficientes mediciones para la comparación. Registra los inicios y el sangrado.';
+ $('cycleTodayHint').textContent=period.mean!=null&&other.mean!=null?'Recuperación estimada: '+f1(period.mean)+' durante menstruación vs '+f1(other.mean)+' en otros días registrados. Observación, no una causa confirmada.':'Pulso conserva tu índice actual y aprenderá de las mediciones y sensaciones que registres.';
+}
+function closeCycle(){cycleEditing=null;$('cycleEditor').hidden=true}
+function moveCycleMonth(n){const d=new Date(cycleMonthKey+'-01T12:00');d.setMonth(d.getMonth()+n);cycleMonthKey=key(d).slice(0,7);cycleDay=cycleMonthKey+'-01';closeCycle();renderCycle()}
+function openCycle(){
+ const r=cycleRows().find(x=>x.date===cycleDay);cycleEditing=r?.date||null;$('cycleFormMsg').textContent='';
+ $('cycleDate').max=key(new Date());$('cycleDate').value=cycleDay;$('cycleFlow').value=r?.flow||'unknown';$('cycleStart').checked=!!r?.start;$('cycleEnergy').value=r?.energy??'';$('cycleRecovery').value=r?.recovery??'';$('cycleNotes').value=r?.notes||'';
+ $('cycleSymptoms').innerHTML=CYCLE_SYMPTOMS.map(v=>'<label><input type="checkbox" value="'+esc(v)+'" '+(r?.symptoms.includes(v)?'checked':'')+'> '+esc(v)+'</label>').join('');
+ $('deleteCycle').hidden=!r;$('cycleEditor').hidden=false;$('cycleEditor').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function writeCycle(rows){
+ const real=load()||emptyDB();if(!validBackup(real)||!rows.every(validCycleDay))return false;real.cycle=rows;if(!save(real))return false;if(!DB?.demo)DB=real;return true;
+}
+$('cyclePrev').addEventListener('click',()=>moveCycleMonth(-1));$('cycleNext').addEventListener('click',()=>moveCycleMonth(1));
+$('cycleGrid').addEventListener('click',e=>{const b=e.target.closest('[data-cycle-day]');if(b){cycleDay=b.dataset.cycleDay;closeCycle();renderCycle()}});
+$('editCycleDay').addEventListener('click',openCycle);$('cancelCycle').addEventListener('click',closeCycle);
+$('cycleFlow').addEventListener('change',()=>{if(!isPeriodFlow($('cycleFlow').value))$('cycleStart').checked=false});
+$('deleteCycle').addEventListener('click',()=>{if(cycleEditing&&confirm('¿Eliminar este registro del ciclo?')){if(writeCycle(cycleRows().filter(x=>x.date!==cycleEditing))){closeCycle();renderCycle();$('cycleMsg').textContent='Registro eliminado.'}else $('cycleMsg').textContent='No se pudo eliminar.'}});
+$('cycleForm').addEventListener('submit',e=>{e.preventDefault();
+ const num=id=>$(id).value===''?null:Number($(id).value),r={date:$('cycleDate').value,flow:$('cycleFlow').value,start:$('cycleStart').checked,energy:num('cycleEnergy'),recovery:num('cycleRecovery'),symptoms:[...$('cycleSymptoms').querySelectorAll('input:checked')].map(x=>x.value),notes:$('cycleNotes').value.trim()};
+ if(!validCycleDay(r)||r.date>key(new Date())){$('cycleFormMsg').textContent='Revisa la fecha y el sangrado: el inicio requiere menstruación registrada.';return}
+ const current=cycleRows();if(r.date!==cycleEditing&&current.some(x=>x.date===r.date)&&!confirm('Ya hay un registro en esa fecha. ¿Reemplazarlo?'))return;
+ if(!writeCycle(mergeCycleDays([r],current.filter(x=>x.date!==cycleEditing)))){$('cycleFormMsg').textContent='No se pudo guardar el registro.';return}
+ cycleDay=r.date;cycleMonthKey=r.date.slice(0,7);closeCycle();renderCycle();$('cycleMsg').textContent='Registro guardado.';
+});
 // ---------- render ----------
 let R=null;
 function render(db){
  $('legacyWarning').hidden=!db?.possibleExampleData;
  $('demoState').hidden=!db?.demo;
  $('hdate').textContent=new Date().toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});
- renderTrend(db);renderCalendar();
+ renderTrend(db);renderCalendar();renderCycle();
  if(!db||!METRICS.some(k=>Object.keys(db[k]).length)&&!db.sleep.length){$('nodata').style.display='block';$('dash').style.display='none';renderHubs(db,null);R=null;return}
  $('nodata').style.display='none';$('dash').style.display='block';
  const r=R=compute(db);renderHubs(db,r);const q=r.quality;
@@ -609,9 +745,9 @@ function render(db){
 }
 // ---------- nav ----------
 let cur='resumen';
-function go(v,push=true){if(!TITLES[v])v='resumen';if(!TABS.includes(v)&&v!=='calendario'&&!R)v='resumen';cur=v;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+function go(v,push=true){if(!TITLES[v])v='resumen';if(!TABS.includes(v)&&v!=='calendario'&&v!=='ciclo'&&!R)v='resumen';cur=v;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
  $('htitle').textContent=TITLES[v];$('back').style.display=TABS.includes(v)?'none':'grid';
- const parent={calendario:'entreno',preparacion:'entreno',carga:'entreno',esfuerzo:'entreno',coach:'entreno',energia:'salud',recuperacion:'salud',sueno:'salud',estres:'salud',signos:'salud'}[v]||v;
+ const parent={ciclo:'salud',calendario:'entreno',preparacion:'entreno',carga:'entreno',esfuerzo:'entreno',coach:'entreno',energia:'salud',recuperacion:'salud',sueno:'salud',estres:'salud',signos:'salud'}[v]||v;
  document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.go===parent);if(b.dataset.go===parent)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  if(push&&location.hash!=='#'+v)history.pushState(null,'','#'+v);try{scrollTo(0,0)}catch(e){}render(DB)}
 document.querySelectorAll('.card.tap').forEach(e=>{e.tabIndex=0;e.setAttribute('role','button');e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go(e.dataset.go)}})});
@@ -633,7 +769,7 @@ function accept(txt){if(!meaningful(txt)){$('msg').textContent='No encontré med
 $('paste').addEventListener('click',async()=>{try{const t=await navigator.clipboard.readText();accept(t)}catch(e){$('msg').textContent='Este navegador no deja leer el portapapeles. Pega a mano en el recuadro.'}});
 $('go').addEventListener('click',()=>accept($('raw').value));
 $('raw').addEventListener('paste',()=>setTimeout(()=>accept($('raw').value),60));
-$('wipe').addEventListener('click',()=>{if(!confirm('¿Borrar todo el historial real de Pulso, incluidas las sesiones manuales, de este dispositivo? Exporta una copia antes.'))return;try{localStorage.removeItem(SK)}catch(e){$('msg').textContent='No se pudo borrar.';return}DB=null;render(null);$('diag').textContent='';$('msg').textContent='Historial borrado.'});
+$('wipe').addEventListener('click',()=>{if(!confirm('¿Borrar todo el historial real de Pulso, incluidas las sesiones manuales y el ciclo, de este dispositivo? Exporta una copia antes.'))return;try{localStorage.removeItem(SK)}catch(e){$('msg').textContent='No se pudo borrar.';return}DB=null;render(null);$('diag').textContent='';$('msg').textContent='Historial borrado.'});
 $('backup').addEventListener('click',()=>{
  const real=load();if(!validBackup(real)){$('backupMsg').textContent='No hay historial real válido para exportar.';return}
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({format:'pulso-backup',version:1,data:real},null,2)],{type:'application/json'}));
