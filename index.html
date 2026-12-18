@@ -153,7 +153,7 @@ details summary{cursor:pointer;color:var(--acc);font-weight:700;margin-top:6px}
 <section class="view" id="v-signos"><div class="card"><div class="kv" id="kVit"></div></div><p class="mute">Valores de la última noche registrada que Zepp envió a Salud.</p></section>
 
 <section class="view" id="v-datos">
- <div class="card"><div class="ch">Actualizar datos</div><p class="mute">1. Corre el Atajo «Mi salud». 2. Vuelve aquí y toca Pegar. Se guarda un historial en este teléfono.</p>
+ <div class="card"><div class="ch">Actualizar datos</div><p class="mute">Lo normal: toca el ícono del Atajo «Pulso» y los datos llegan solos. Si no, corre el Atajo y pega aquí. Se guarda un historial en este teléfono.</p>
  <div class="stack"><button class="btn" id="paste">Pegar del portapapeles</button><textarea id="raw" placeholder="Si el botón no funciona: mantén presionado aquí y elige Pegar"></textarea><button class="btn alt" id="go">Calcular con lo pegado</button><button class="btn alt" id="demo2">Ver ejemplo</button><button class="btn alt" id="wipe">Borrar historial de este teléfono</button></div>
  <p class="mute" id="msg"></p></div>
  <details class="card"><summary>Qué datos llegaron</summary><pre id="diag" style="white-space:pre-wrap;font-size:12px"></pre></details>
@@ -370,6 +370,7 @@ function demo(){const txt=[],D=i=>{const t=new Date();t.setDate(t.getDate()-i);r
  DB=ingest(txt.join('\n'),null);DB.demo=1;render(DB);go('resumen');$('stamp').textContent='Datos de ejemplo inventados, no son tuyos.'}
 $('demo').addEventListener('click',demo);$('demo2').addEventListener('click',demo);
 addEventListener('resize',()=>DB&&render(DB));
+if(location.hash.startsWith('#d=')){let t='';try{t=decodeURIComponent(location.hash.slice(3))}catch(e){}history.replaceState(null,'',location.pathname);if(t.includes('#')){DB=ingest(t,DB);save(DB)}}
 render(DB);go(location.hash.slice(1)||'resumen',false);
 }
 </script>
