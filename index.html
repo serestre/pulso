@@ -370,6 +370,7 @@ function demo(){const txt=[],D=i=>{const t=new Date();t.setDate(t.getDate()-i);r
  DB=ingest(txt.join('\n'),null);DB.demo=1;render(DB);go('resumen');$('stamp').textContent='Datos de ejemplo inventados, no son tuyos.'}
 $('demo').addEventListener('click',demo);$('demo2').addEventListener('click',demo);
 addEventListener('resize',()=>DB&&render(DB));
+try{const ib=localStorage.getItem('pulso_inbox');if(ib){localStorage.removeItem('pulso_inbox');if(ib.includes('#')){DB=ingest(ib,DB);save(DB)}}}catch(e){}
 if(location.hash.startsWith('#d=')){let t='';try{t=decodeURIComponent(location.hash.slice(3))}catch(e){}history.replaceState(null,'',location.pathname);if(t.includes('#')){DB=ingest(t,DB);save(DB)}}
 render(DB);go(location.hash.slice(1)||'resumen',false);
 }
