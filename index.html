@@ -144,6 +144,39 @@ select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(-
 .theme-actions button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);background:var(--soft)}
 @media(min-width:600px){main{padding-inline:24px}.summary-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero .kv div{flex-direction:row;justify-content:space-between}.hero .kv{font-size:14px}.hero .ring{--s:132px!important}.hero .ring b{font-size:45px}}
 @media(max-width:350px){main{padding-inline:10px}.hero{padding:14px}.hero .row{gap:10px}.hero .ring{--s:90px!important}.tabs button{font-size:9px}}
+
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.calendar-head h2{font-size:18px;text-transform:capitalize;letter-spacing:-.025em;margin:0}
+.cal-week,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-week{color:var(--mute);font-size:11px;font-weight:700;text-align:center;margin-bottom:5px}
+.cal-day{background:var(--soft);border:1px solid transparent;color:var(--ink);border-radius:10px;min-height:42px;font:700 13px Manrope,system-ui;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+.cal-day.today{border-color:var(--acc)}
+.cal-day.selected{color:light-dark(white,#123024);background:var(--acc)}
+.cal-day i{width:6px;height:6px;border-radius:50%;background:var(--b);display:inline-block}
+.cal-day.selected i{background:currentColor}
+.cal-day .cal-dot-done{background:var(--g)}
+.cal-day small{font-size:9px;height:7px;line-height:7px}
+.cal-blank{min-height:42px}
+.cal-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}
+.cal-summary b{display:block;font-size:23px;letter-spacing:-.035em}
+.cal-summary span{font-size:11px;color:var(--mute)}
+.session-row{display:flex;gap:10px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.session-row:last-child{border-bottom:0}
+.session-mark{height:38px;width:38px;flex:none;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--acc);font-weight:800;font-size:12px}
+.session-body{flex:1;overflow-wrap:anywhere}
+.session-body b{display:block;font-size:15px}
+.session-state{font-size:11px;color:var(--mute);font-weight:700}
+.session-state.done{color:var(--g)}
+.session-actions{display:flex;gap:4px}
+.session-actions button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;min-width:40px;min-height:38px;padding:6px;font-size:12px;font-weight:700;cursor:pointer}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-grid label{font-size:12px;color:var(--mute);font-weight:700;display:grid;gap:5px}
+.form-grid input,.form-grid select{width:100%;min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 8px;font:inherit;font-size:14px}
+.form-grid textarea{min-height:70px;resize:vertical;font:14px Manrope,system-ui}
+.form-grid .full{grid-column:1/-1}
+.calendar-link{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);border:1px solid var(--line)}
+.calendar-link b{display:block;font-size:18px;letter-spacing:-.025em}
+.calendar-link .link-arrow{font-size:26px;color:var(--acc)}
 </style></head><body>
 <header><div style="flex:1"><div class="brand"><i></i>Pulso</div><h1 id="htitle">Hoy</h1><span class="date" id="hdate">Hoy</span></div><button class="ib" id="back" aria-label="Volver" style="display:none">‹</button><button class="ib" id="upd" aria-label="Actualizar datos">↻</button></header>
 <main><div id="demoState" hidden>Modo de ejemplo · datos simulados, no son tuyos. <button id="exitDemo" class="btn alt" style="min-height:30px;margin-top:6px;padding:0 10px;font-size:13px">Volver a mis datos</button></div>
@@ -168,6 +201,7 @@ select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(-
 </section>
 
 <section class="view" id="v-entreno">
+ <div class="card calendar-link tap" data-go="calendario"><div><b>Calendario deportivo</b><span class="mute" id="nextSession">Planifica y registra sesiones manualmente</span></div><strong class="link-arrow">›</strong></div>
  <div class="hub-grid">
   <div class="card tap" data-go="carga"><div class="ch">Carga reciente</div><b class="hub-value" id="hubLoad">—</b><span class="mute">Estimación por energía activa</span></div>
   <div class="card tap" data-go="esfuerzo"><div class="ch">Esfuerzo</div><b class="hub-value" id="hubStrain">—</b><span class="mute">Escala estimada / 21</span></div>
@@ -175,6 +209,26 @@ select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(-
   <div class="card"><div class="ch">Pasos</div><b class="hub-value" id="hubSteps">—</b><span class="mute">Registrados hoy</span></div>
  </div>
  <div class="card menu-list"><button class="menu-row" data-go="preparacion"><div>Preparación para entrenar<span>Recuperación y descanso restante</span></div><strong>›</strong></button><button class="menu-row" data-go="coach"><div>Coach<span>Resumen basado en reglas</span></div><strong>›</strong></button><button class="menu-row" data-go="tendencias"><div>Historial de actividad<span>Consulta las mediciones registradas</span></div><strong>›</strong></button></div>
+</section>
+<section class="view" id="v-calendario">
+ <div class="card">
+  <div class="calendar-head"><button class="ib" id="calPrev" aria-label="Mes anterior">‹</button><h2 id="calMonth"></h2><button class="ib" id="calNext" aria-label="Mes siguiente">›</button></div>
+  <div class="cal-week" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div id="calGrid" class="cal-grid" aria-label="Días del mes"></div>
+  <div class="cal-summary"><div><b id="monthDone">0</b><span>Realizadas</span></div><div><b id="monthPlanned">0</b><span>Programadas</span></div><div><b id="monthTime">0 h</b><span>Tiempo registrado</span></div></div>
+ </div>
+ <div class="card"><div class="calendar-head"><h2 id="selectedDate"></h2><button class="btn" id="newWorkout" style="width:auto;font-size:13px;min-height:42px;padding:0 13px">+ Sesión</button></div><div id="workoutList"></div><p id="workoutMsg" class="mute" role="status"></p></div>
+ <div class="card" id="workoutEditor" hidden><div class="ch" id="editorTitle">Nueva sesión</div><form id="workoutForm">
+ <div class="form-grid">
+  <label>Fecha<input id="workoutDate" type="date" required></label>
+  <label>Estado<select id="workoutStatus"><option value="planned">Programada</option><option value="done">Realizada</option></select></label>
+  <label>Disciplina<select id="workoutSport"><option>Running</option><option>Ciclismo</option><option>Natación</option><option>Triatlón</option><option>Fuerza</option><option>Yoga</option><option>Pilates</option><option>Otra</option></select></label>
+  <label>Duración (min)<input id="workoutDuration" type="number" inputmode="numeric" min="1" max="1440" step="1" placeholder="Opcional"></label>
+  <label><span id="distanceLabel">Distancia (km)</span><input id="workoutDistance" type="number" inputmode="decimal" min="0" max="1000" step="any" placeholder="Opcional"></label>
+  <label>Esfuerzo percibido (1–10)<input id="workoutRpe" type="number" inputmode="numeric" min="1" max="10" step="1" placeholder="Opcional"></label>
+  <label class="full">Notas<textarea id="workoutNotes" maxlength="500" placeholder="Objetivo, detalles o sensaciones"></textarea></label>
+ </div><div class="stack"><button class="btn" type="submit">Guardar sesión</button><button type="button" class="btn alt" id="cancelWorkout">Cancelar</button></div>
+ </form></div>
+ <p class="mute">Registro manual independiente de Apple Health. No se suma a las calorías activas ni modifica el índice de carga.</p>
 </section>
 <section class="view" id="v-salud">
  <div class="hub-grid">
@@ -267,7 +321,7 @@ select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(-
 <script>
 {
 const $=i=>document.getElementById(i);
-const TITLES={resumen:'Hoy',entreno:'Entrenamiento',salud:'Salud',tendencias:'Tendencias',coach:'Coach',preparacion:'Preparación',energia:'Energía',recuperacion:'Recuperación',sueno:'Sueño',esfuerzo:'Esfuerzo',estres:'Estrés',carga:'Carga',signos:'Signos vitales',datos:'Perfil'};
+const TITLES={resumen:'Hoy',entreno:'Entrenamiento',calendario:'Calendario',salud:'Salud',tendencias:'Tendencias',coach:'Coach',preparacion:'Preparación',energia:'Energía',recuperacion:'Recuperación',sueno:'Sueño',esfuerzo:'Esfuerzo',estres:'Estrés',carga:'Carga',signos:'Signos vitales',datos:'Perfil'};
 const TABS=['resumen','entreno','salud','tendencias','datos'];
 // ---------- parse ----------
 const MES={jan:0,ene:0,feb:1,mar:2,apr:3,abr:3,may:4,jun:5,jul:6,aug:7,ago:7,sep:8,set:8,oct:9,nov:10,dec:11,dic:11};
@@ -288,15 +342,27 @@ const SK='pulso_v1';
 function load(){try{const db=JSON.parse(localStorage.getItem(SK))||null;if(db?.demo){delete db.demo;db.possibleExampleData=true}return db}catch(e){return null}}
 function save(db){try{const raw=localStorage.getItem(SK);if(raw!==null)JSON.parse(raw);localStorage.setItem(SK,JSON.stringify(db));return true}catch(e){return false}}
 const METRICS=['hrv','rhr','kcal','steps','spo','resp'];
+const SPORTS=['Running','Ciclismo','Natación','Triatlón','Fuerza','Yoga','Pilates','Otra'];
+const emptyDB=()=>({hrv:{},rhr:{},kcal:{},steps:{},spo:{},resp:{},sleep:[],at:null});
+const dateKeyValid=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!!pDate(d);
+function validWorkout(w){
+ return !!(w&&typeof w.id==='string'&&w.id.length<=100&&dateKeyValid(w.date)&&SPORTS.includes(w.sport)&&['planned','done'].includes(w.status)&&
+ (w.duration==null||Number.isInteger(w.duration)&&w.duration>=1&&w.duration<=1440)&&
+ (w.distance==null||Number.isFinite(w.distance)&&w.distance>=0&&w.distance<=1000)&&
+ (w.rpe==null||Number.isInteger(w.rpe)&&w.rpe>=1&&w.rpe<=10)&&typeof w.notes==='string'&&w.notes.length<=500);
+}
+function mergeWorkouts(current,incoming){
+ const items=new Map();for(const w of [...(incoming||[]),...(current||[])])items.set(w.id,w);return [...items.values()].sort((a,b)=>a.date.localeCompare(b.date));
+}
 function validBackup(db){
  if(!db||typeof db!=='object'||db.demo||!Array.isArray(db.sleep)||!METRICS.every(k=>db[k]&&typeof db[k]==='object'&&!Array.isArray(db[k])))return false;
- return METRICS.every(k=>Object.entries(db[k]).every(([d,v])=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(v)))&&db.sleep.every(x=>Array.isArray(x)&&x.length===3&&Number.isFinite(x[0])&&Number.isFinite(x[1])&&x[1]>x[0]&&typeof x[2]==='string');
+ return (db.workouts===undefined||Array.isArray(db.workouts)&&db.workouts.every(validWorkout))&&METRICS.every(k=>Object.entries(db[k]).every(([d,v])=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(v)))&&db.sleep.every(x=>Array.isArray(x)&&x.length===3&&Number.isFinite(x[0])&&Number.isFinite(x[1])&&x[1]>x[0]&&typeof x[2]==='string');
 }
 function mergeBackup(current, incoming){
  const result={hrv:{},rhr:{},kcal:{},steps:{},spo:{},resp:{},sleep:[],at:Date.now()};
  for(const k of METRICS)result[k]={...(incoming[k]||{}),...(current?.[k]||{})};
  const intervals=new Map();for(const x of [...incoming.sleep,...(current?.sleep||[])])intervals.set(x[0]+':'+x[1],x);
- result.sleep=[...intervals.values()].sort((a,b)=>a[0]-b[0]);if(current?.possibleExampleData||incoming.possibleExampleData)result.possibleExampleData=true;return result;
+ result.sleep=[...intervals.values()].sort((a,b)=>a[0]-b[0]);result.workouts=mergeWorkouts(current?.workouts,incoming.workouts);if(current?.possibleExampleData||incoming.possibleExampleData)result.possibleExampleData=true;return result;
 }
 function meaningful(txt){
  if(typeof txt!=='string')return false;
@@ -413,13 +479,56 @@ function renderTrend(db){
  chart+='<text x="'+left+'" y="'+(H-5)+'" fill="var(--mute)" font-size="11">'+esc(start.toLocaleDateString('es',{day:'numeric',month:'short'}))+'</text><text x="'+(W-right)+'" y="'+(H-5)+'" fill="var(--mute)" font-size="11" text-anchor="end">'+esc(end.toLocaleDateString('es',{day:'numeric',month:'short'}))+'</text></svg>';
  el.innerHTML=chart;el.setAttribute('aria-label',label+', '+entries.length+' registros, promedio '+f1(mean(vals)));
 }
+// ---------- manual calendar ----------
+let selectedDay=key(new Date()), calendarMonth=selectedDay.slice(0,7), editingWorkout=null;
+const monthDate=()=>new Date(calendarMonth+'-01T00:00');
+const dayText=d=>new Date(d+'T12:00').toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});
+const workouts=()=>{const w=load()?.workouts;return Array.isArray(w)?w.filter(validWorkout):[]};
+function renderCalendar(){
+ const all=workouts(), d=monthDate(), y=d.getFullYear(),m=d.getMonth(), days=new Date(y,m+1,0).getDate(),offset=(d.getDay()+6)%7,today=key(new Date());
+ $('calMonth').textContent=d.toLocaleDateString('es',{month:'long',year:'numeric'});
+ let markup='<div class="cal-blank"></div>'.repeat(offset);
+ for(let i=1;i<=days;i++){const k=key(new Date(y,m,i)),list=all.filter(w=>w.date===k),style='cal-day'+(k===selectedDay?' selected':'')+(k===today?' today':'');markup+='<button class="'+style+'" data-day="'+k+'" aria-label="'+esc(dayText(k)+', '+list.length+' sesiones')+'" aria-pressed="'+(k===selectedDay)+'">'+i+'<small>'+(list.length?'<i class="'+(list.some(w=>w.status==='done')?'cal-dot-done':'')+'"></i>':'')+'</small></button>'}
+ $('calGrid').innerHTML=markup;
+ const month=all.filter(w=>w.date.startsWith(calendarMonth+'-')),done=month.filter(w=>w.status==='done');
+ $('monthDone').textContent=done.length;$('monthPlanned').textContent=month.length-done.length;$('monthTime').textContent=f1(done.reduce((a,w)=>a+(w.duration||0),0)/60)+' h';
+ $('selectedDate').textContent=dayText(selectedDay);
+ const list=all.filter(w=>w.date===selectedDay);
+ $('workoutList').innerHTML=list.length?list.map(w=>{const vals=[w.duration!=null?w.duration+' min':'',w.distance!=null?(w.sport==='Natación'?f0(w.distance*1000)+' m':f1(w.distance)+' km'):'',w.rpe!=null?'RPE '+w.rpe+'/10':''].filter(Boolean).join(' · ');return '<div class="session-row"><div class="session-mark">'+esc(w.sport.slice(0,2).toUpperCase())+'</div><div class="session-body"><b>'+esc(w.sport)+'</b><span class="session-state '+(w.status==='done'?'done':'')+'">'+(w.status==='done'?'Realizada':'Programada')+'</span>'+(vals?'<div class="mute">'+esc(vals)+'</div>':'')+(w.notes?'<div class="mute">'+esc(w.notes)+'</div>':'')+'</div><div class="session-actions"><button data-edit-workout="'+esc(w.id)+'" aria-label="Editar sesión">Editar</button><button data-delete-workout="'+esc(w.id)+'" aria-label="Eliminar sesión">×</button></div></div>'}).join(''):'<p class="mute">No hay sesiones registradas para este día.</p>';
+ const next=all.filter(w=>w.date>=today&&w.status==='planned').sort((a,b)=>a.date.localeCompare(b.date))[0];
+ $('nextSession').textContent=next?'Próxima: '+next.sport+' · '+dayText(next.date):'Planifica y registra sesiones manualmente';
+}
+function moveMonth(delta){const d=monthDate();d.setMonth(d.getMonth()+delta);calendarMonth=key(d).slice(0,7);selectedDay=calendarMonth+'-01';closeWorkout();renderCalendar()}
+function setDistanceLabel(){const swim=$('workoutSport').value==='Natación';$('distanceLabel').textContent=swim?'Distancia (m)':'Distancia (km)';$('workoutDistance').max=swim?'1000000':'1000'}
+function closeWorkout(){editingWorkout=null;$('workoutEditor').hidden=true}
+function openWorkout(w){
+ editingWorkout=w?.id||null;$('editorTitle').textContent=w?'Editar sesión':'Nueva sesión';
+ $('workoutDate').value=w?.date||selectedDay;$('workoutStatus').value=w?.status||'planned';$('workoutSport').value=w?.sport||'Running';
+ $('workoutDuration').value=w?.duration??'';$('workoutDistance').value=w?.distance==null?'':w.sport==='Natación'?w.distance*1000:w.distance;$('workoutRpe').value=w?.rpe??'';$('workoutNotes').value=w?.notes||'';
+ setDistanceLabel();$('workoutEditor').hidden=false;$('workoutEditor').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function writeWorkouts(list){
+ const real=load()||emptyDB();if(!validBackup(real)||!list.every(validWorkout))return false;real.workouts=list;if(!save(real))return false;if(!DB?.demo)DB=real;return true;
+}
+$('calPrev').addEventListener('click',()=>moveMonth(-1));$('calNext').addEventListener('click',()=>moveMonth(1));
+$('newWorkout').addEventListener('click',()=>openWorkout());$('cancelWorkout').addEventListener('click',closeWorkout);
+$('workoutSport').addEventListener('change',()=>{const old=$('workoutDistance').value;$('workoutDistance').value='';setDistanceLabel();if(old)$('workoutMsg').textContent='La distancia se reinició al cambiar la disciplina.'});
+$('calGrid').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;selectedDay=b.dataset.day;closeWorkout();renderCalendar()});
+$('workoutList').addEventListener('click',e=>{const edit=e.target.closest('[data-edit-workout]'),del=e.target.closest('[data-delete-workout]');if(edit){const w=workouts().find(w=>w.id===edit.dataset.editWorkout);if(w)openWorkout(w)}if(del&&confirm('¿Eliminar esta sesión?')){if(writeWorkouts(workouts().filter(w=>w.id!==del.dataset.deleteWorkout))){closeWorkout();renderCalendar();$('workoutMsg').textContent='Sesión eliminada.'}else $('workoutMsg').textContent='No se pudo eliminar la sesión.'}});
+$('workoutForm').addEventListener('submit',e=>{e.preventDefault();
+ const opt=id=>$(id).value.trim()===''?null:Number($(id).value),sport=$('workoutSport').value,dist=opt('workoutDistance');
+ const w={id:editingWorkout||(globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2)),date:$('workoutDate').value,status:$('workoutStatus').value,sport,duration:opt('workoutDuration'),distance:dist==null?null:sport==='Natación'?dist/1000:dist,rpe:opt('workoutRpe'),notes:$('workoutNotes').value.trim()};
+ if(!validWorkout(w)){$('workoutMsg').textContent='Revisa los campos de la sesión.';return}
+ if(!writeWorkouts(mergeWorkouts([w],workouts()))){$('workoutMsg').textContent='No se pudo guardar. Los registros anteriores se conservan.';return}
+ selectedDay=w.date;calendarMonth=w.date.slice(0,7);closeWorkout();renderCalendar();$('workoutMsg').textContent='Sesión guardada.';
+});
 // ---------- render ----------
 let R=null;
 function render(db){
  $('legacyWarning').hidden=!db?.possibleExampleData;
  $('demoState').hidden=!db?.demo;
  $('hdate').textContent=new Date().toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});
- renderTrend(db);
+ renderTrend(db);renderCalendar();
  if(!db||!Object.keys(db.hrv).length&&!db.sleep.length){$('nodata').style.display='block';$('dash').style.display='none';renderHubs(db,null);R=null;return}
  $('nodata').style.display='none';$('dash').style.display='block';
  const r=R=compute(db);renderHubs(db,r);
@@ -488,9 +597,9 @@ function render(db){
 }
 // ---------- nav ----------
 let cur='resumen';
-function go(v,push=true){if(!TITLES[v])v='resumen';if(!TABS.includes(v)&&!R)v='resumen';cur=v;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+function go(v,push=true){if(!TITLES[v])v='resumen';if(!TABS.includes(v)&&v!=='calendario'&&!R)v='resumen';cur=v;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
  $('htitle').textContent=TITLES[v];$('back').style.display=TABS.includes(v)?'none':'grid';
- const parent={preparacion:'entreno',carga:'entreno',esfuerzo:'entreno',coach:'entreno',energia:'salud',recuperacion:'salud',sueno:'salud',estres:'salud',signos:'salud'}[v]||v;
+ const parent={calendario:'entreno',preparacion:'entreno',carga:'entreno',esfuerzo:'entreno',coach:'entreno',energia:'salud',recuperacion:'salud',sueno:'salud',estres:'salud',signos:'salud'}[v]||v;
  document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.go===parent);if(b.dataset.go===parent)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  if(push&&location.hash!=='#'+v)history.pushState(null,'','#'+v);try{scrollTo(0,0)}catch(e){}render(DB)}
 document.querySelectorAll('.card.tap').forEach(e=>{e.tabIndex=0;e.setAttribute('role','button');e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go(e.dataset.go)}})});
@@ -512,7 +621,7 @@ function accept(txt){if(!meaningful(txt)){$('msg').textContent='No encontré med
 $('paste').addEventListener('click',async()=>{try{const t=await navigator.clipboard.readText();accept(t)}catch(e){$('msg').textContent='Este navegador no deja leer el portapapeles. Pega a mano en el recuadro.'}});
 $('go').addEventListener('click',()=>accept($('raw').value));
 $('raw').addEventListener('paste',()=>setTimeout(()=>accept($('raw').value),60));
-$('wipe').addEventListener('click',()=>{if(!confirm('¿Borrar todo el historial real de Pulso de este dispositivo? Exporta una copia antes.'))return;try{localStorage.removeItem(SK)}catch(e){$('msg').textContent='No se pudo borrar.';return}DB=null;render(null);$('diag').textContent='';$('msg').textContent='Historial borrado.'});
+$('wipe').addEventListener('click',()=>{if(!confirm('¿Borrar todo el historial real de Pulso, incluidas las sesiones manuales, de este dispositivo? Exporta una copia antes.'))return;try{localStorage.removeItem(SK)}catch(e){$('msg').textContent='No se pudo borrar.';return}DB=null;render(null);$('diag').textContent='';$('msg').textContent='Historial borrado.'});
 $('backup').addEventListener('click',()=>{
  const real=load();if(!validBackup(real)){$('backupMsg').textContent='No hay historial real válido para exportar.';return}
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({format:'pulso-backup',version:1,data:real},null,2)],{type:'application/json'}));
